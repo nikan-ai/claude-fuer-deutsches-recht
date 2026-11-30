@@ -28,6 +28,7 @@ jobs:
     env:
       TAG: ${{ inputs.tag }}
       EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+      SCOPE: ${{ inputs.tag == 'qualitaetsrunde-v445.36.12' && 'scripts/data/interstate-ag-release-scope.json' || inputs.tag == 'qualitaetsrunde-v445.36.13' && 'scripts/data/qualitaetsrunde-v445.36.13-scope.json' || contains(fromJSON('["qualitaetsrunde-v445.36.14","qualitaetsrunde-v445.36.15","qualitaetsrunde-v445.36.16","qualitaetsrunde-v445.36.17","qualitaetsrunde-v445.36.18","qualitaetsrunde-v445.36.19","qualitaetsrunde-v445.36.20"]'), inputs.tag) && format('scripts/data/{0}-scope.json', inputs.tag) || 'scripts/data/skill-quality-release-scope.json' }}
     steps:
       - name: Nur geprüften Main-Workflow zulassen
         if: github.ref != 'refs/heads/main'
@@ -51,9 +52,29 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
           git merge-base --is-ancestor HEAD origin/main
-          test "$TAG" = "$(python3 -c 'import json; print(json.load(open("scripts/data/skill-quality-release-scope.json"))["tag"])')"
+          if [[ "$TAG" == qualitaetsrunde-v445.36.12 || "$TAG" == qualitaetsrunde-v445.36.13 ]]; then
+            test "$EXPECTED_COMMIT" = "$(git rev-parse "refs/tags/$TAG^{commit}")"
+          fi
+          test "$TAG" = "$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["tag"])' "$SCOPE")"
           test -s "docs/releases/$TAG.md"
           python3 -m pip install -r requirements.txt
+      - name: Vergabestellen-Akten und installierbares Paket prüfen
+        if: contains(fromJSON('["qualitaetsrunde-v445.36.12","qualitaetsrunde-v445.36.13","qualitaetsrunde-v445.36.15","qualitaetsrunde-v445.36.16","qualitaetsrunde-v445.36.17","qualitaetsrunde-v445.36.18","qualitaetsrunde-v445.36.19"]'), inputs.tag)
+        run: |
+          RENDER_LIBS="$RUNNER_TEMP/vergabestelle-render"
+          python3 -m pip install --target "$RENDER_LIBS" -r vergaberecht-werkstatt/requirements-dev.txt
+          export PYTHONPATH="$RENDER_LIBS${PYTHONPATH:+:$PYTHONPATH}"
+          python3 scripts/build-interstate-testakten.py --check
+          python3 scripts/test-interstate-testakten.py
+      - name: Patentanmelder-Ausgabe mit drei vollständigen Offline-Akten prüfen
+        if: inputs.tag == 'qualitaetsrunde-v445.36.14'
+        run: |
+          RENDER_LIBS="$RUNNER_TEMP/patentanmelder-render"
+          python3 -m pip install --target "$RENDER_LIBS" \
+            reportlab==4.4.9 pypdf==6.21.4 openpyxl==3.1.5 python-docx==1.2.0 lxml==6.1.1
+          PYTHONPATH="$RENDER_LIBS" python3 scripts/build-patentanmelder-akten.py --check
+          python3 scripts/test-patentanmelder-workflow.py
+          python3 scripts/test-patentanmelder-release.py
       - name: Struktur, Auswahl und Quellenbindung prüfen
         run: |
           node scripts/validate-plugin-structure.mjs
@@ -84,7 +105,10 @@ jobs:
           python3 scripts/test-skill-source-replacements.py
           python3 scripts/test-marketplace-import.py
           python3 scripts/test-skill-quality-release.py
+          python3 scripts/test-vergabe-rollen-release.py
+          python3 scripts/test-verwaltungsgericht-quellen-release.py
           python3 scripts/test-jugendmedien-paket.py
+          python3 scripts/test-prompt-openings.py
           python3 scripts/test-prompt-workflow-preservation.py
           python3 scripts/test-readme-navigation.py
           python3 scripts/test-werkstatt-visualisierung.py
@@ -113,8 +137,8 @@ jobs:
         run: python3 scripts/validate-plugin-consolidation.py
       - name: Vollständige Pakete aus dem freigegebenen Commit bauen
         run: |
-          python3 scripts/build-skill-quality-release.py --dist "$RUNNER_TEMP/quality-dist" --expected-commit "$EXPECTED_COMMIT"
-          python3 scripts/build-skill-quality-release.py --dist "$RUNNER_TEMP/quality-dist" --verify --expected-commit "$EXPECTED_COMMIT"
+          python3 scripts/build-skill-quality-release.py --scope "$SCOPE" --dist "$RUNNER_TEMP/quality-dist" --expected-commit "$EXPECTED_COMMIT"
+          python3 scripts/build-skill-quality-release.py --scope "$SCOPE" --dist "$RUNNER_TEMP/quality-dist" --verify --expected-commit "$EXPECTED_COMMIT"
       - name: Prüfnachweise sichern
         if: always()
         uses: actions/upload-artifact@v4
@@ -130,4 +154,4 @@ jobs:
         # führt die vollständige --verify-download-Prüfung gegen die Quellen aus
         # und setzt erst danach --draft=false; bestehende Publikationen bleiben.
         run: |
-          python3 scripts/publish-skill-quality-release.py --dist "$RUNNER_TEMP/quality-dist" --expected-commit "$EXPECTED_COMMIT" --repo "$GITHUB_REPOSITORY"
+          python3 scripts/publish-skill-quality-release.py --scope "$SCOPE" --dist "$RUNNER_TEMP/quality-dist" --expected-commit "$EXPECTED_COMMIT" --repo "$GITHUB_REPOSITORY"
