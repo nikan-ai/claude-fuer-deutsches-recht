@@ -4,9 +4,12 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import main_skill_revisions as rev
 import quality_lab as lab
+import vergabestelle_revision as vergabe
+import werkstatt_edition as workshop
 from release_routing import RELEASE_BASE, plugin_asset_url
 
 
@@ -15,6 +18,127 @@ def put(root, path, data):
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data if isinstance(data, bytes) else json.dumps(data).encode())
     return target
+
+
+class WerkstattRevisionTests(unittest.TestCase):
+    def test_registered_prompts_require_current_content_and_owner(self):
+        root = Path(__file__).resolve().parents[1]
+        rows = workshop.proof(root)["files"]
+        self.assertTrue(rows)
+        self.assertEqual(workshop.validate_all(root), len(rows))
+        name, row = next((name, row) for name, row in rows.items() if workshop.is_workshop(name))
+        current = (root / name).read_bytes()
+        prior = workshop.previous(root, name, current, plugin=row["plugin"])
+        self.assertNotEqual(prior, current)
+        self.assertEqual(workshop.digest(prior), row["before_sha256"])
+        for changed in (prior, current + b"Fehler"):
+            with self.assertRaises(ValueError):
+                workshop.previous(root, name, changed)
+        with self.assertRaises(ValueError):
+            workshop.previous(root, name, current, plugin="anderes-plugin")
+
+    def test_activated_links_restore_the_same_historical_bytes(self):
+        root = Path(__file__).resolve().parents[1]
+        found = False
+        for name, row in workshop.proof(root)["files"].items():
+            if "activated_sha256" not in row:
+                continue
+            found = True
+            content = (root / name).read_bytes()
+            activated = workshop.edition_links(name, content, activating=True)
+            self.assertEqual(workshop.digest(activated), row["activated_sha256"], name)
+            self.assertEqual(workshop.previous(root, name, content), workshop.previous(root, name, activated))
+            with self.assertRaises(ValueError):
+                workshop.previous(root, name, activated + b"Fremdtext")
+        self.assertTrue(found)
+
+    def test_preserved_download_belongs_to_exact_earlier_release(self):
+        root = Path(__file__).resolve().parents[1]
+        scope = json.loads((root / "scripts/data/qualitaetsrunde-v445.36.18-scope.json").read_bytes())
+        name = "vergabestelle-behoerden"
+        row = next(row for row in scope["plugins"] if row["name"] == name)
+        filename = name + "-werkstatt.md"
+        path = root / "vergaberecht-werkstatt" / name / filename
+        original = row["preserved_prompts"][filename]
+        self.assertTrue(workshop.preserved_in_release(root, scope, path, original, name))
+        self.assertFalse(workshop.preserved_in_release(root, dict(scope, title="Anderer Umfang"), path, original, name))
+        self.assertFalse(workshop.preserved_in_release(root, scope, path, "0" * 64, name))
+
+
+class VergabestellenRevisionTests(unittest.TestCase):
+    def test_genauer_veroeffentlichter_vorstand_und_rueckrollschutz(self):
+        root = Path(__file__).resolve().parents[1]
+        record = json.loads((root / vergabe.EVIDENCE / "bestand.json").read_bytes())["dateien"]
+        vergabepfade = vergabe.SKILLS | {vergabe.MEGAPROMPT, vergabe.REGISTRY}
+        self.assertEqual(set(record), vergabepfade)
+        for name in sorted(vergabepfade):
+            with self.subTest(name=name):
+                current = workshop.previous(root, name, (root / name).read_bytes())
+                prior = vergabe.previous(root, name, current)
+                self.assertEqual(rev.digest(prior), record[name]["vorher"])
+                self.assertEqual(rev.digest(current), record[name]["nachher"])
+                self.assertNotEqual(prior, current)
+                for changed in (prior, current + b"ungepruefter Zusatz"):
+                    with self.assertRaises(ValueError):
+                        vergabe.previous(root, name, changed)
+        skill = sorted(vergabepfade - {vergabe.REGISTRY, vergabe.MEGAPROMPT})[0]
+        with self.assertRaises(ValueError):
+            vergabe.previous(root, skill, (root / skill).read_bytes(), plugin="bieter-unternehmen")
+
+    def test_ungeprueftes_register_und_archiv_werden_zurueckgewiesen(self):
+        root = Path(__file__).resolve().parents[1]
+        name = sorted(vergabe.SKILLS)[0]
+        live = (root / name).read_bytes()
+        with tempfile.TemporaryDirectory() as folder:
+            testcase = Path(folder)
+            for file in ("bestand.json", "vorfassungen.zip"):
+                put(testcase, vergabe.EVIDENCE / file, (root / vergabe.EVIDENCE / file).read_bytes())
+            archive = testcase / vergabe.EVIDENCE / "vorfassungen.zip"
+            archive.write_bytes(archive.read_bytes() + b"geandert")
+            with self.assertRaisesRegex(ValueError, "Archiv"):
+                vergabe.previous(testcase, name, live)
+            register = testcase / vergabe.EVIDENCE / "bestand.json"
+            register.write_bytes(register.read_bytes() + b" ")
+            with self.assertRaisesRegex(ValueError, "Prüfnachweis"):
+                vergabe.previous(testcase, name, live)
+
+
+class FachkorrekturTests(unittest.TestCase):
+    def test_unveraenderte_vorlage_und_gepruefter_nachfolger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plugin = "selbstvertreter-sozialgericht"
+            name = plugin + "/skills/erstattung-zu-unrecht-50-sgb-x/FACHINHALT.md"
+            old, new = b"Ausgangsfassung", b"Berichtigte Fassung"
+            path = put(root, name, new)
+            proof = rev.FACHKORREKTUREN
+            archive = put(root, proof + "/bestand/" + name + ".txt", old)
+            register = put(root, proof + "/sozialrecht-erstattung.json",
+                           {name: {"vorher": rev.digest(old), "nachher": rev.digest(new)}})
+            other = put(root, proof + "/aufbewahrung-und-gruender.json", {})
+            hashes = patch.dict(rev.FACHKORREKTUR_HASHES,
+                                {"sozialrecht-erstattung": rev.digest(register.read_bytes()),
+                                 "aufbewahrung-und-gruender": rev.digest(other.read_bytes())})
+            hashes.start()
+            self.addCleanup(hashes.stop)
+            rev.validate_fachkorrekturen(root)
+            other.unlink()
+            with self.assertRaisesRegex(ValueError, "Register der Fachkorrekturen fehlt"):
+                rev.validate_fachkorrekturen(root)
+            put(root, other, {})
+            self.assertEqual(rev.historical_bytes(root, path, rev.digest(old), plugin=plugin), old)
+            with self.assertRaises(ValueError):
+                rev.historical_bytes(root, path, rev.digest(old), plugin="anderes-plugin")
+            archive.write_bytes(b"Abweichende Vorfassung")
+            with self.assertRaises(ValueError):
+                rev.validate_fachkorrekturen(root)
+            archive.write_bytes(old)
+            path.write_bytes(old)
+            with self.assertRaises(ValueError):
+                rev.validate_fachkorrekturen(root)
+            put(root, register, {})
+            with self.assertRaisesRegex(ValueError, "Register"):
+                rev.validate_fachkorrekturen(root)
 
 
 class RevisionTests(unittest.TestCase):
@@ -394,6 +518,15 @@ class RevisionTests(unittest.TestCase):
         report['files'][0]['original_sha256']='0'*64
         self.assertTrue(module.verify_source_map(self.root,report))
 
+    def test_consolidated_skill_supports_both_its_live_and_previous_hashes(self):
+        from consolidation_editions import previous_file
+        root = Path(__file__).resolve().parents[1]
+        relative = "insolvenzforderungen-checker/skills/forderungen-pruefen-und-tabelle-vorbereiten/SKILL.md"
+        path = root / relative
+        for content in (path.read_bytes(), previous_file(root, path)):
+            with self.subTest(expected=rev.digest(content)):
+                self.assertEqual(rev.historical_bytes(root, path, rev.digest(content)), content)
+
     def test_preview_links_reconstruct_the_original_source_map_files(self):
         repository = Path(__file__).resolve().parents[1]
         report = rev.load(repository / "quality/skill-consolidation/2026-11-14/source-map.json")
@@ -414,7 +547,8 @@ class RevisionTests(unittest.TestCase):
         put(self.root, "scripts/scoped-release-assets.json", {"schema_version": 1, "assets": {name + ".zip": tag}})
         for directory, expected in rev.DIESEL_INDEX_SHA256.items():
             relative = Path(name, directory, "README.md")
-            source = (repository / relative).read_bytes()
+            from consolidation_editions import previous_file
+            source = previous_file(repository, repository / relative)
             path = put(self.root, relative, source.replace(plugin_asset_url(name, root=repository).encode(), route))
             with self.subTest(directory=directory):
                 original = rev.historical_bytes(self.root, path, expected, plugin=name)

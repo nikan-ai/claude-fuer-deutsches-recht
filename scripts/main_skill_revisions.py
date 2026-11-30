@@ -7,6 +7,8 @@ noch einen Live-Modelltest und gilt ausschließlich für benannte Hauptskills.
 """
 from __future__ import annotations
 
+from consolidation_editions import previous as previous_edition, previous_file, register as edition_register, retained_entries
+
 import hashlib
 import json
 import os
@@ -72,6 +74,7 @@ def before_notariat_marketplace_count(root, path, current, *, plugin=None):
     if path.name != "README.md" or b"<!-- BEGIN direkt-loslegen (autogen) -->" not in current:
         return current
     catalog = load(root / ".claude-plugin/marketplace.json")["plugins"]
+    catalog += retained_entries(root, catalog)
     additions = {"allgemeines-notariat", "aktenanleger", "umwandlungssteuerrecht"}
     present = {row["name"] for row in catalog} & additions
     # Nur die zwei tatsächlich dokumentierten Erweiterungsstände sind umkehrbar.
@@ -212,7 +215,7 @@ def metadata_previous_bytes(root, path, *, plugin=None, expected_hash=None):
     if row.get("archive") != ARCHIVE + relative + ".txt":
         raise ValueError("Falscher Metadatenarchivpfad")
     old = inside(root, row["archive"]).read_bytes()
-    current = path.read_bytes()
+    current = previous_file(root, path)
     package_revision = row.get("package_route_revision")
     if path == source / "README.md":
         from release_routing import RELEASE_BASE, scoped_asset_url
@@ -296,8 +299,11 @@ def previous_bytes(root, path, *, plugin=None):
     name = row.get("plugin")
     if plugin is not None and name != plugin:
         raise ValueError(f"{relative}: Hauptskill-Nachweis gehört zu anderem Plugin")
-    sources = {p["name"]: p["source"] for p in load(root / ".claude-plugin/marketplace.json")["plugins"]}
+    catalog = load(root / ".claude-plugin/marketplace.json")["plugins"]
+    sources = {p["name"]: p["source"] for p in catalog + retained_entries(root, catalog)}
     profiles = load(root / "scripts/data/werkstatt-visualisierung-profile.json")["plugins"]
+    for retired, entry in edition_register(root).get("retired", {}).items():
+        profiles[retired] = {"entry_skills": [entry["entry_skill"]]}
     try:
         expected = inside(root, sources[name]) / "skills" / profiles[name]["entry_skills"][0] / "SKILL.md"
     except (KeyError, IndexError, TypeError) as exc:
@@ -308,8 +314,9 @@ def previous_bytes(root, path, *, plugin=None):
     if row.get("archive") != archive_name:
         raise ValueError(f"{relative}: falscher Archivpfad")
     old = inside(root, archive_name).read_bytes()
-    current = path.read_bytes()
+    current = previous_file(root, path)
     last_reviewed = before_fachaufnahme(root, path, current, plugin=name)
+    last_reviewed = before_patentanmelder(root, path, last_reviewed, plugin=name)
     followup = row.get("publication_followup")
     if followup is not None:
         archive = "quality/paketnavigation-2026-11-19/bestand/" + relative + ".txt"
@@ -353,9 +360,145 @@ def previous_bytes(root, path, *, plugin=None):
         refpath = inside(root, ref)
         if not refpath.is_relative_to(source / "references") or refpath.suffix != ".md":
             raise ValueError(f"{relative}: Quellenkarte liegt außerhalb des Plugins")
-        if digest(refpath.read_bytes()) != expected_hash:
+        reference = previous_edition(root, ref, refpath.read_bytes(), plugin=name)
+        if digest(reference) != expected_hash:
             raise ValueError(f"{relative}: lokale Arbeits- und Quellenkarte verändert")
     return old
+
+
+FACHKORREKTUREN = "quality/fachkorrekturen-2026-11-23"
+FACHRUNDE_NOVEMBER = "quality/fachkorrekturen-2026-11-24"
+FACHKORREKTUR_PFADE = dict.fromkeys(("gesellschaft-und-gruendung", "migrationsrecht"), FACHRUNDE_NOVEMBER)
+FACHKORREKTUR_REGISTER = {
+    "sozialrecht-erstattung": {"fachanwalt-sozialrecht", "krankenkassenrecht-krankenversicherung",
+                               "selbstvertreter-sozialgericht"},
+    "aufbewahrung-und-gruender": {"datenschutzrecht", "gesellschaftsgruender", "influencer-recht",
+                                  "kanzlei-allgemein", "mittelstand-corporate-ma", "nda-abgleich",
+                                  "weg-hausverwaltung"},
+    "gesellschaft-und-gruendung": {"gesellschaftsgruender", "gesellschaftsrecht", "fachanwalt-handels-gesellschaftsrecht"},
+    "migrationsrecht": {"fachanwalt-migrationsrecht"},
+}
+# Die Einzelregister binden Pfad und beide Hashes an genau diese Prüfung.
+FACHKORREKTUR_HASHES = {
+    "sozialrecht-erstattung": "b87b3e34cfd940cd967a88f2edd3df9569f85f8d09f89c68b6a52e657f6fb7f8",
+    "aufbewahrung-und-gruender": "01478a5d5aecac24b999de7ab80a14baac5371910d1c26c8320c54510e4ba973",
+    "gesellschaft-und-gruendung": "4598cced624c0b539a3bedc5a38c1fa7222666f2b35e7cb30eb894b33d6b6146",
+    "migrationsrecht": "61cecdf004720d51106a5b10483a4fc6690cd7cbb9283237438ea75bbc59f21f",
+}
+
+
+def archived_fachtext(root, base, relative, row, current, plugin):
+    if plugin and relative.parts[0] != plugin:
+        raise ValueError("Falsches Plugin der belegten Fachtextfortschreibung")
+    old = inside(root, f"{base}/bestand/{relative.as_posix()}.txt").read_bytes()
+    if digest(current) != row["nachher"] or digest(old) != row["vorher"] or old == current:
+        raise ValueError("Fachtext oder Vorfassung verändert: " + str(relative))
+    return old
+
+
+PATENT_PROOF = "quality/patentanmelder-2026-11-24"
+PATENT_REGISTER_HASH = "333c76ab9da83faa40e4b9468607952546df1a3b75368d76d11ab61fedc57028"
+
+
+def patent_register(root):
+    raw = inside(root, PATENT_PROOF + "/fassungen.json").read_bytes()
+    if digest(raw) != PATENT_REGISTER_HASH:
+        raise ValueError("Fassungsnachweis der Patentanmelder-Werkstatt verändert")
+    return json.loads(raw, object_pairs_hook=unique_object)
+
+
+def before_patentanmelder(root, path, current, *, plugin=None):
+    """Verbindet die Fachredaktion mit den älteren Patent- und Konsolidierungsprüfungen."""
+    relative = path.relative_to(root)
+    if relative.parts[0] != "patentrecht" or not (root / PATENT_PROOF).is_dir():
+        return current
+    row = patent_register(root).get(relative.as_posix())
+    if row is None:
+        return current
+    if row.get("aenderung") != "fristenspalte":
+        return archived_fachtext(root, PATENT_PROOF, relative, row, current, plugin)
+    if plugin is not None and plugin != "patentrecht":
+        raise ValueError("Anmeldetag-Korrektur gehört zu anderem Plugin")
+    old = "PatG § 34 Anmeldetag, § 41 Priorität 12 Monate".encode()
+    new = ("PatG § 35 Abs. 1 Anmeldetag, Prioritätsjahr (§ 40 Abs. 1 PatG bzw. Art. 4 C Abs. 1 PVÜ), "
+           "Nachweise ausländischer Priorität (§ 41 Abs. 1 PatG) vor Ablauf des 16. Monats nach dem Prioritätstag").encode()
+    previous = current.replace(new, old, 1)
+    if current.count(new) != 1 or digest(current) != row["nachher"] or digest(previous) != row["vorher"]:
+        raise ValueError(f"{relative}: Anmeldetag-Korrektur oder historischer Fachtext weicht ab")
+    return previous
+
+
+def fachkorrektur_owner(relative):
+    if relative.parts[:2] == ("testakten", "megaprompts"):
+        return relative.stem
+    return relative.parts[0] if relative.parts else None
+
+
+def fachkorrektur_register(root, topic, *, required=False):
+    base = FACHKORREKTUR_PFADE.get(topic, FACHKORREKTUREN)
+    registry = root / base / (topic + ".json")
+    if not registry.is_file():
+        if required:
+            raise ValueError(f"{topic}: Register der Fachkorrekturen fehlt")
+        return {}
+    raw = registry.read_bytes()
+    if digest(raw) != FACHKORREKTUR_HASHES[topic]:
+        raise ValueError(f"{topic}: Register der Fachkorrekturen verändert")
+    rows = json.loads(raw, object_pairs_hook=unique_object)
+    for name in rows:
+        relative = Path(name)
+        parts = relative.parts
+        owner = fachkorrektur_owner(relative)
+        if owner not in FACHKORREKTUR_REGISTER[topic]:
+            raise ValueError(f"{name}: Plugin gehört nicht zur Fachkorrektur")
+        if len(parts) == 4 and parts[1] == "skills" and parts[3] == "FACHINHALT.md":
+            continue
+        if len(parts) == 2 and parts[1] == owner + "-werkstatt.md":
+            continue
+        if base == FACHRUNDE_NOVEMBER and (
+            len(parts) == 3 and parts[:2] == ("testakten", "megaprompts") and parts[2] == owner + ".md"
+            or len(parts) == 5 and parts[1] == "skills" and parts[3] == "references" and relative.suffix == ".md"
+            or len(parts) == 2 and parts[1] == owner + "-schnellstart.md"
+        ):
+            continue
+        raise ValueError(f"{name}: unzulässiger Pfad im Fachkorrekturregister")
+    return rows
+
+
+def fachkorrektur_vorfassung(root, topic, relative, row, current, plugin):
+    base = FACHKORREKTUR_PFADE.get(topic, FACHKORREKTUREN)
+    owner = fachkorrektur_owner(relative)
+    if plugin is not None and plugin != owner:
+        raise ValueError("Falsches Plugin der belegten Fachkorrektur")
+    if "ersetzung" not in row:
+        return archived_fachtext(root, base, relative, row, current, None)
+    previous, revised = (text.encode("utf-8") for text in row["ersetzung"])
+    if not previous or not revised or current.count(revised) != 1:
+        raise ValueError(f"{relative}: erwartete einmalige Fachkorrektur fehlt")
+    old = current.replace(revised, previous, 1)
+    if old == current or digest(current) != row["nachher"] or digest(old) != row["vorher"]:
+        raise ValueError(f"{relative}: Fachkorrektur oder rekonstruierte Vorfassung verändert")
+    return old
+
+
+def before_fachkorrektur(root, path, current, *, plugin=None):
+    relative = path.relative_to(root)
+    owner = fachkorrektur_owner(relative)
+    for topic, plugins in FACHKORREKTUR_REGISTER.items():
+        if owner in plugins:
+            row = fachkorrektur_register(root, topic).get(relative.as_posix())
+            if row is not None:
+                return fachkorrektur_vorfassung(root, topic, relative, row, current, plugin)
+    return current
+
+
+def validate_fachkorrekturen(root):
+    for topic in FACHKORREKTUR_REGISTER:
+        if not (root / FACHKORREKTUR_PFADE.get(topic, FACHKORREKTUREN)).exists():
+            continue  # Historischer Stand oder Testbestand ohne diese Korrekturrunde.
+        for name, row in fachkorrektur_register(root, topic, required=True).items():
+            path = inside(root, name)
+            fachkorrektur_vorfassung(root, topic, Path(name), row, previous_file(root, path), None)
 
 
 def before_fachaufnahme(root, path, current, *, plugin=None):
@@ -371,12 +514,7 @@ def before_fachaufnahme(root, path, current, *, plugin=None):
     row = load(registry).get(relative.as_posix())
     if row is None:
         return current
-    if plugin and relative.parts[0] != plugin:
-        raise ValueError("Falsches Plugin der belegten Fachtextfortschreibung")
-    old = inside(root, base + "bestand/" + relative.as_posix() + ".txt").read_bytes()
-    if digest(current) != row["nachher"] or digest(old) != row["vorher"] or old == current:
-        raise ValueError("Fachtext oder Vorfassung verändert: " + str(relative))
-    return old
+    return archived_fachtext(root, base.rstrip("/"), relative, row, current, plugin)
 
 
 PRUEFER_PROOF = Path("quality/pruefer-fortschreibung-2026-11-21")
@@ -429,7 +567,7 @@ def validate_pruefer_release(root):
         for name, row in entries.items():
             if not pruefer_release_path(Path(name)):
                 raise ValueError(f"{name}: unzulässiger Fachtext im Prüferarchiv")
-            current = inside(root, name).read_bytes()
+            current = previous_file(root, inside(root, name))
             pruefer_predecessor(files, name, row, current)
 
 
@@ -505,11 +643,30 @@ def before_package_download_link(root, path, current, expected, *, plugin=None):
 
 def historical_bytes(root, path, expected, *, plugin=None):
     """Ein Hash passt entweder unmittelbar oder zu einer vollständig belegten Vorfassung."""
-    current = Path(path).read_bytes()
-    if digest(current) == expected:
+    root, path = Path(root).resolve(), Path(path).resolve()
+    live = path.read_bytes()
+    current = previous_edition(root, path.relative_to(root).as_posix(), live, plugin=plugin)
+    if digest(live) == expected:
+        return live
+    relative = path.relative_to(root)
+    if (len(relative.parts) == 4 and relative.parts[0] == "gerichtsplugins"
+            and relative.parts[2:] == ("testakte", "README.md")
+            and (not plugin or plugin == relative.parts[1])):
+        from aktenarbeit_einstiege import mit_verweisen, ohne_verweise
+        text = live.decode("utf-8")
+        original = ohne_verweise(text)
+        if (digest(original.encode("utf-8")) == expected
+                and mit_verweisen(original, relative, ["gericht-" + relative.parts[1]]) == text):
+            return original.encode("utf-8")
+    if current != live and digest(current) == expected:
         return current
     from case_navigation_revision import CASES, previous_case_readme
-    root, path = Path(root).resolve(), Path(path).resolve()
+    patent_previous = before_patentanmelder(root, path, current, plugin=plugin)
+    if patent_previous != current and digest(patent_previous) == expected:
+        return patent_previous
+    earlier = before_fachkorrektur(root, path, current, plugin=plugin)
+    if earlier != current and digest(earlier) == expected:
+        return earlier
     earlier = before_package_download_link(root, path, current, expected, plugin=plugin)
     if earlier != current:
         return earlier
@@ -540,7 +697,9 @@ def historical_bytes(root, path, expected, *, plugin=None):
 
 
 def validate_all(root):
+    from werkstatt_edition import validate_all as validate_workshops
     root = Path(root).resolve()
+    validate_workshops(root)
     rows = index(root)
     for relative, row in rows.items():
         previous_bytes(root, inside(root, relative), plugin=row.get("plugin"))
@@ -552,6 +711,11 @@ def validate_all(root):
     from package_link_revisions import validate_all as validate_package_links
     validate_package_links(root)
     validate_pruefer_release(root)
+    validate_fachkorrekturen(root)
+    if (root / PATENT_PROOF).is_dir():
+        for relative in patent_register(root):
+            path = inside(root, relative)
+            before_patentanmelder(root, path, previous_file(root, path), plugin="patentrecht")
     return len(rows)
 
 

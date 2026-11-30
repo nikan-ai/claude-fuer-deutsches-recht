@@ -391,6 +391,26 @@ def first_product(directory: Path, plugin_name: str) -> str:
 
 
 def quickstart_section(plugin_name: str, directory: Path) -> str:
+    if plugin_name == "betriebsvereinbarungen":
+        return """## In 30 Sekunden starten
+
+Wählen Sie `betriebsvereinbarung-verhandeln` oder öffnen Sie die Werkstatt aus der Downloadtabelle. In der [Copilot-Akte](../testakten/betriebsvereinbarung-copilot-maschinenbau-kassel/README.md) beginnen Sie mit dem Projektauftrag, der Nachricht des Betriebsrats und den technischen Unterlagen der Grundakte.
+
+> Ich begleite den Betriebsrat. Formuliere unsere Fragen für das erste Gespräch mit der Geschäftsleitung und einen Auftrag für die sachverständige Person. Entwirf anschließend die Pilotvereinbarung. Halte die offenen Punkte zur Einzelpersonenauswertung für die Verhandlung fest."""
+    if plugin_name == "fachanwalt-insolvenz-sanierungsrecht":
+        return """## In 30 Sekunden starten
+
+Für ChainCortex/Voracis öffnen Sie den [leeren Asset-Deal-Vertrag und die Vollzugsliste](#arbeitsvorlagen). Bei den übrigen Fällen stehen die passenden Word- und Excel-Dateien jeweils in der [Aktenauswahl](#zugeordnete-testakten). Speichern Sie eine Arbeitskopie und beginnen Sie mit den Belegen aus der Grundakte.
+
+> Fülle die Blankovorlage anhand der bereitgestellten Akte aus. Ordne jede wesentliche Eintragung einem Beleg zu und markiere offen gebliebene Angaben im Entwurf.
+
+Für ein eigenes Mandat wählen Sie einen [Fachskill](../skills-index/fachanwalt-insolvenz-sanierungsrecht.md). Ohne Installation können Sie den Schnellstart oder für eine mehrstufige Prüfung die Werkstatt aus der Downloadtabelle verwenden."""
+    if plugin_name == "patentrecht":
+        return """## In 30 Sekunden starten
+
+Öffnen Sie den [Hauptskill für den Patentanmelder](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/juristischer-argumentationskern/SKILL.md) und die Grundakte einer [Werkstattakte](Patentanmelder/README.md). Ohne Installation können Sie denselben Auftrag mit dem Werkstatt- oder Mini-Prompt aus der Downloadtabelle bearbeiten.
+
+> Ich vertrete den Anmelder. Prüfe unseren Anspruch 1 am tatsächlichen Liefergegenstand. Stelle mir die technische Frage, deren Antwort für den Wortlaut entscheidend ist. Überarbeite anschließend denselben Anspruchssatz und zeige, was die Änderung für den Schutzumfang bedeutet."""
     if plugin_name in {"aktenanleger", "umwandlungssteuerrecht"}:
         example = {
             "aktenanleger": "Öffnen Sie die Grundakte zur Werklohnforderung. Ordnen Sie jede Anlage einer Person und Forderung zu. Erstellen Sie die Aktenanlage, prüfen Sie den Auftrag und halten Sie im ersten Schreiben fest, welcher Nachweis noch fehlt.",
@@ -417,11 +437,11 @@ Fünf Schritte erstellen die Vergabeunterlagen, fünf weitere begleiten Eingang,
     if plugin_name == "insolvenzforderungen-checker":
         return """## In 30 Sekunden starten
 
-Wählen Sie `forderungen-pruefen-und-tabelle-vorbereiten`. Ohne Installation verwenden Sie den Mini-Prompt oder die ausführliche Werkstatt aus der Downloadtabelle.
+Für eine Gläubigerin oder einen Gläubiger wählen Sie `forderung-zur-insolvenztabelle-anmelden`. In der Insolvenzverwaltung beginnen Sie mit `forderungen-pruefen-und-tabelle-vorbereiten`. Ohne Installation verwenden Sie den Mini-Prompt oder die Werkstatt aus der Downloadtabelle.
 
 > Eröffnungsbeschluss, zehn Forderungsanmeldungen und Belege liegen im Ordner. Gleiche Beträge, Verträge, Zahlungen und Sicherheiten ab. Erstelle begründete Tabellenvorschläge und die dazugehörigen Gläubigerbriefe. Frage nur nach entscheidenden fehlenden Unterlagen.
 
-Das Paket arbeitet für die Insolvenzverwaltung. Es trennt angemeldete Beträge, interne Prüfung und gerichtliche Feststellung. Verspätete und nachrangige Anmeldungen sowie Sicherheiten erhalten eigene Prüfwege. Elektronische Exporte werden vorbereitet, aber nicht automatisch versandt. Dies ist ein Experiment und keine Rechtsberatung."""
+Für die Gläubigerseite entstehen eine individualisierte Anmeldung mit Anlagen und eine Fristennotiz. Für die Verwaltung dokumentieren Sie die Prüfung und den Tabellenvorschlag. Die Feststellung richtet sich nach dem Prüfungstermin oder dem schriftlichen Verfahren. Verspätete und nachrangige Anmeldungen sowie Sicherheiten erhalten eigene Prüfwege. Elektronische Exporte werden vorbereitet, aber nicht automatisch versandt. Dies ist ein Experiment und keine Rechtsberatung."""
     if plugin_name == "eigenbedarfskuendigungschecker":
         return """## In 30 Sekunden starten
 
@@ -570,6 +590,12 @@ def testakten_section(plugin_name: str, directory: Path, akten_slugs: list[str])
         "| Akte | Gesamt-PDF | Originaldateien | Einzel-PDFs |",
         "| --- | --- | --- | --- |",
     ]
+    if plugin_name == "fachanwalt-insolvenz-sanierungsrecht":
+        lines[2:2] = [
+            "[Grundakten für Insolvenzrecht mit Eingangspost, Rückfragen und Belegen]"
+            "(../docs/grundakten-lebenswelt/Fachakten.md#insolvenzrecht)",
+            "",
+        ]
     if has_plugin_local_testakte(directory):
         pdf = directory / "testakte" / "gesamt-pdf" / "testakte_gesamt.pdf"
         pdf_link = "[Gesamt-PDF](testakte/gesamt-pdf/testakte_gesamt.pdf)" if pdf.is_file() else "nicht vorhanden"
@@ -658,6 +684,11 @@ Starten Sie die lokale App nach der Anleitung in dieser README. Die Installation
         focus_explanation = f'| Schwerpunkt-Prompt | Eigenständiger, eng abgegrenzter Mandatsauftrag bis 7500 Zeichen. Der zugehörige Fachskill ist auch im Plugin vorhanden. | Standalone workflow for one demanding practice problem, up to 7500 characters. Its corresponding skill is also part of the plugin. | <a href="{focus_url}" download>MD herunterladen / Download MD</a> |\n'
         focus_download = f'| Schwerpunkt-Prompt (Hauptproblem) | Markdown | <a href="{focus_url}" download>{focus_file}</a> |\n'
     testakte_cell = testakte_download_cell(directory, akten_slugs)
+    practice_row = (
+        "| Testakten | Separate Übungsunterlagen in PDF- und Originalformaten; sie werden nicht mit dem Plugin installiert. "
+        "| Separate practice files in PDF and original formats; they are not installed with the plugin. "
+        f"| [Testakten-Übersicht / Test-file index]({relative_link(directory, TESTAKTEN_DIR / 'README.md')}) |"
+    )
     description = markdown_text(description_with_current_count(
         plugin.get("description") or readme_title(directory, plugin_name), directory
     ))
@@ -680,9 +711,12 @@ Starten Sie die lokale App nach der Anleitung in dieser README. Die Installation
     elif plugin_name == "sektorenvergabe-workflow":
         skill_note = "Elf Skills sind direkt enthalten: fünf zur Unterlagenerstellung, fünf zur Verfahrensführung und ein Hauptskill. Jeder Fachskill enthält Eingaben, Normen, Entscheidungsanker und eine Übergabe für die manuelle Sequenz. Referenzen vertiefen die Quellenprüfung; Werkstatt und Mini sind separate eigenständige Downloads."
         skill_note_en = "Eleven skills are included: five for tender documents, five for procedure management and one coordinating skill. Each task skill provides inputs, legal anchors and a handover for manual sequencing. References add source detail; workshop and mini prompt are separate standalone downloads."
+    elif plugin_name == "betriebsvereinbarungen":
+        skill_note = "Zehn Skills führen von der Zuständigkeitsprüfung über die Verhandlung bis zur Durchführung. Der Hauptskill begleitet den gesamten Auftrag."
+        skill_note_en = "Ten skills cover jurisdiction, negotiation, adoption and implementation of a works agreement. The main skill guides the complete assignment."
     elif plugin_name == "insolvenzforderungen-checker":
-        skill_note = "Alle elf Skills sind unmittelbar enthalten: ein Hauptskill und zehn Fachskills. Werkstatt und Mini-Prompt sind eigenständige Downloads. Der optionale Exporthelfer und seine Referenz gehören zum Plugin-ZIP; einzelne Skill-Downloads benötigen diese Hilfsdateien zusätzlich."
-        skill_note_en = "All eleven skills are included directly: one main workflow and ten specialist skills. Workshop and mini prompt are standalone downloads. The optional export helper and its reference are bundled in the plugin ZIP; individual skill downloads need those files separately."
+        skill_note = "Die zwölf Skills decken die Anmeldung auf Gläubigerseite und die Prüfung durch die Insolvenzverwaltung ab. Das Paket enthält die Arbeitsvorlagen und den optionalen Exporthelfer."
+        skill_note_en = "The twelve skills cover filing a claim for a creditor and reviewing claims for the insolvency administrator. The package includes the working forms and the optional export tool."
     elif plugin_name == "gmbh-gesellschafterversammlung":
         skill_note = "Alle sechs Skills sind unmittelbar enthalten: fünf Fachskills und der Hauptproblem-Skill gesellschafterversammlung-organisieren. Die Werkstatt und der Mini-Prompt sind gesonderte eigenständige Downloads. Referenzen, Ausgabebausteine und Stimmenprüfer gehören zum Plugin-ZIP; beim Einzel-Download eines Skills müssen seine Hilfsdateien zusätzlich verfügbar sein."
         skill_note_en = "All six skills are included directly: five task skills and one main workflow. The workshop and mini prompt are separate standalone downloads. References, drafting blocks and the vote calculator are included in the plugin ZIP; an individual skill download does not include its supporting files."
@@ -705,12 +739,27 @@ Starten Sie die lokale App nach der Anleitung in dieser README. Die Installation
     elif plugin_name == "bauwirtschaft":
         skill_note = "Zehn auswählbare Skills führen zu allen 29 vollständigen Fachmodulen: zwanzig für konkrete Projektaufgaben und neun für die HOAI-Leistungsphasen bei Gebäuden und Innenräumen. Wähle den Arbeitsweg nach dem verlangten Ergebnis; er lädt die passende Projekt- oder Phasenvertiefung. Die [Fachbibliothek](FACHMODULE.md) enthält sämtliche Fachtexte. Die neun zusätzlichen Phasen-Werkstätten und ihre eigenen Schulungsakten stehen in der [Phasenübersicht](../docs/bauwirtschaft-hoai-phasen.md). Technische Prüfungen und Freigaben bleiben bei den dafür zuständigen Fachleuten."
         skill_note_en = "Ten selectable skills cover all 29 complete specialist modules: twenty project tasks and nine building-planning phases. Choose the workflow for the requested result; it loads the relevant task or phase guidance. The [specialist library](FACHMODULE.md) retains every module. The [phase index](../docs/bauwirtschaft-hoai-phasen.md) links nine separate workshops and practice files. Technical inspections and approvals remain with the responsible professionals."
+    if plugin_name == "patentrecht":
+        description = (
+            "Für Patentanmelder, Patentabteilungen und ihre Vertretung. Prüfen Sie einen vorhandenen Anspruchssatz "
+            "oder entwickeln Sie aus der Erfindungsmeldung eine DE- oder EP-Patentanmeldung.\n\n"
+            "Beginnen Sie mit dem [Hauptskill](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/juristischer-argumentationskern/SKILL.md) "
+            "oder erproben Sie das Erfindergespräch an einer [von drei Werkstattakten](Patentanmelder/README.md)."
+        )
+        practice_row = (
+            "| Testakten | Drei Anmeldeakten liegen im Plugin. Die beiden zentralen Akten sind separat verfügbar. "
+            "| Three drafting cases are included. The two central case files are separate downloads. "
+            "| [Anmeldeakten](Patentanmelder/README.md) · [Zentrale Akten](#zugeordnete-testakten) |"
+        )
+        testakte_cell = f"[Drei Anmeldeakten im Plugin](Patentanmelder/README.md) · {testakte_cell}"
+        skill_note = "Alle zehn Skills sind im Plugin enthalten. Der Hauptskill begleitet die Anspruchsprüfung und den Anmeldeentwurf vom Erfindergespräch bis zur überarbeiteten Fassung."
+        skill_note_en = "All ten skills are included. The main workflow handles claim review and patent drafting from the inventor interview through revision."
     result = ensure_download_notices(f"""{BEGIN}
 ## Was ist das hier?
 
 {description}
 
-Dieses Plugin gehört zum Marketplace mit {marketplace_count} Plugins. Für die Installation nimm das Einzel-ZIP. Ohne Installation genügt zum Einstieg einer der beiden eigenständigen Markdown-Prompts: Schnellstart für den Kernvorgang, Werkstatt für die ausführliche Bearbeitung. Die Prompts ersetzen nicht sämtliche Spezialskills und Hilfsdateien des Plugins.{marketplace_install_note}
+Zur Installation laden Sie das Einzel-ZIP herunter. Ohne Installation genügt zum Einstieg einer der beiden eigenständigen Markdown-Prompts: Schnellstart für den Kernvorgang, Werkstatt für die ausführliche Bearbeitung. Die Prompts ersetzen nicht sämtliche Spezialskills und Hilfsdateien des Plugins.{marketplace_install_note}
 
 ## Welche Datei wofür? / Which file should I use?
 
@@ -720,7 +769,7 @@ Dieses Plugin gehört zum Marketplace mit {marketplace_count} Plugins. Für die 
 | Skills | Arbeitsabläufe für einzelne Aufgaben. Wähle bei einem klaren Auftrag den passenden Skill ausdrücklich; die automatische Auswahl ist nicht garantiert. Einzeldownloads enthalten nur die jeweilige Markdown-Datei. | Focused task workflows. Select a known skill explicitly; automatic selection is not guaranteed. An individual download contains only that Markdown file. | [Skill-Liste öffnen / Open skill list]({skill_detail}) |
 | Werkstatt-Prompt | Ausführliche eigenständige Markdown-Datei für komplexe oder mehrstufige Vorgänge. Sie ist kein Skill und nicht im Plugin-ZIP enthalten. | Detailed standalone Markdown file for complex or multi-step matters. It is not a skill and is not included in the plugin ZIP. | {werkstatt_download_link} |
 | Schnellstart / Mini-Prompt | Kompakte eigenständige Markdown-Datei für einen schnellen ersten Arbeitsstand. Sie ist kein Skill und nicht im Plugin-ZIP enthalten. | Compact standalone Markdown file for a fast first work product. It is not a skill and is not included in the plugin ZIP. | {schnellstart_download_link} |
-{focus_explanation}| Testakten | Separate Übungsunterlagen in PDF- und Originalformaten; sie werden nicht mit dem Plugin installiert. | Separate practice files in PDF and original formats; they are not installed with the plugin. | [Testakten-Übersicht / Test-file index]({relative_link(directory, TESTAKTEN_DIR / 'README.md')}) |
+{focus_explanation}{practice_row}
 
 Links mit „MD herunterladen / Download MD“ starten einen Dateidownload. Navigationslinks zu README- und Übersichtsseiten bleiben dagegen als GitHub-Seiten geöffnet.
 
@@ -743,13 +792,13 @@ Links labelled “MD herunterladen / Download MD” start a file download. Navig
 | Großer Prompt (Werkstatt) | Markdown | [`{werkstatt_file}`]({werkstatt_url}) |
 {focus_download}| Zugeordnete Testakten | PDF / ZIP | {testakte_cell} |
 
-> Marketplace-Hinweis: Dieses Plugin gehört zum Marketplace mit {marketplace_count} Plugins. Das Sammelpaket [`alle-plugins-megazip.zip`]({RELEASE_BASE}/alle-plugins-megazip.zip) enthält seinen veröffentlichten Stand, nicht zwingend spätere Einzelpakete. Alle Einzeldateien stehen im [Download-Index]({assets}); Werkstatt und Schnellstart bleiben direkte Markdown-Downloads.{testakten_block}
+> Das Sammelpaket [`alle-plugins-megazip.zip`]({RELEASE_BASE}/alle-plugins-megazip.zip) enthält die Plugins der ausgewiesenen Ausgabe. Die Einzelpakete finden Sie im [Download-Index]({assets}). Werkstatt und Schnellstart stehen als Markdown bereit.{testakten_block}
 {END}""")
     if not enabled(plugin_name, "schnellstart"):
         result = "\n".join(line for line in result.split("\n") if not line.startswith(("| Schnellstart / Mini-Prompt |", "| Kompakter Prompt (Schnellstart) |")))
         result = result.replace("einer der beiden eigenständigen Markdown-Prompts: Schnellstart für den Kernvorgang, Werkstatt für die ausführliche Bearbeitung", "der eigenständige Werkstatt-Prompt für die vollständige Bearbeitung")
         result = result.replace("Die Prompts ersetzen nicht sämtliche Spezialskills und Hilfsdateien des Plugins.", "Verknüpfte Hilfsdateien müssen beim eigenständigen Einsatz zusätzlich bereitstehen.")
-        result = result.replace("Werkstatt und Schnellstart bleiben direkte Markdown-Downloads", "der Werkstatt-Prompt bleibt ein direkter Download")
+        result = result.replace("Werkstatt und Schnellstart stehen als Markdown bereit", "Die Werkstatt steht als Markdown bereit")
     if "txt" in formats(plugin_name):
         txt_file = f"{stem}-werkstatt.txt"
         txt_url = markdown_download_url(f"{plugin_rel}/{txt_file}")

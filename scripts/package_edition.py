@@ -1,6 +1,7 @@
 """Geplante Paketlinks und die spätere Aktivierung derselben öffentlichen Dateien."""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -20,27 +21,42 @@ def edition_routes(root: Path, edition: str = EDITION) -> dict[str, tuple[str, s
     if plan["edition"] != edition:
         raise ValueError("Ausgabeplan und Dateiname stimmen nicht überein")
     active = json.loads((root / "scripts/scoped-release-assets.json").read_text())["assets"]
-    market = json.loads((root / ".claude-plugin/marketplace.json").read_text())["plugins"]
+    plugins = json.loads((root / ".claude-plugin/marketplace.json").read_text())["plugins"]
+    versions = {plugin["name"]: plugin["version"] for plugin in plugins}
+    excluded = {name + suffix for name in plan["unveraendert"] for suffix in (".zip", "-portable.zip")}
+    successors = plan.get("nachfolger", {})
     result = {}
     for version, group in plan["gruppen"].items():
         previous, new_tag = group["vorgaenger"], f"{edition}-v{version}"
-        native, portable = 0, 0
-        for plugin in market:
-            name = plugin["name"]
-            if plugin["version"] != version or name in plan["unveraendert"]:
-                continue
-            for asset in (name + ".zip", name + "-portable.zip"):
-                if asset.endswith("-portable.zip") and asset not in active:
-                    continue
-                if active.get(asset) not in (previous, new_tag):
-                    raise ValueError(f"{asset}: Aktueller Paketstand gehört nicht zum Ausgabeplan")
-                result[asset] = previous, new_tag
-                if asset == name + ".zip":
-                    native += 1
-                else:
-                    portable += 1
-        if (native, portable) != (group["native"], group["portable"]):
+        # Früher veröffentlichte Plugins können im heutigen Marketplace zusammengeführt sein.
+        # Die damaligen Routen und die Namensliste des Releases bestimmen den Archivbestand.
+        names = {asset for asset, tag in active.items()
+                 if asset.endswith(".zip") and tag in {previous, new_tag} and asset not in excluded}
+        names.update(asset for asset, row in successors.items() if row["ausgabeversion"] == version)
+        portable = {asset for asset in names if asset.endswith("-portable.zip")}
+        if (len(names) - len(portable), len(portable)) != (group["native"], group["portable"]):
             raise ValueError(f"{new_tag}: Abweichende Anzahl nativer oder portabler Pakete")
+        if any(asset.removesuffix("-portable.zip") + ".zip" not in names for asset in portable):
+            raise ValueError(f"{new_tag}: Portables Paket ohne natives Paket")
+        published = group.get("archivnamen_sha256")
+        if published is not None:
+            members = "".join(name + "\n" for name in sorted(names)).encode("utf-8")
+            if hashlib.sha256(members).hexdigest() != published:
+                raise ValueError(f"{new_tag}: Archivnamen weichen vom veröffentlichten Bestand ab")
+        for asset in sorted(names):
+            name = asset.removesuffix(".zip").removesuffix("-portable")
+            successor = successors.get(asset)
+            if successor:
+                if (successor["ausgabeversion"] != version or active.get(asset) != successor["tag"]
+                        or name not in versions or not successor["tag"].endswith("-v" + versions[name])):
+                    raise ValueError(f"{asset}: Nachfolgetag oder Marketplace-Version stimmt nicht")
+            elif name in versions and versions[name] != version:
+                raise ValueError(f"{asset}: Marketplace-Version stimmt nicht mit der Ausgabe überein")
+            elif name not in versions and published is None:
+                raise ValueError(f"{asset}: Kein Nachweis im Marketplace oder veröffentlichten Archivbestand")
+            result[asset] = previous, new_tag
+    if set(successors) - result.keys():
+        raise ValueError("Unbekanntes Nachfolgepaket im Ausgabeplan")
     return result
 
 
@@ -54,8 +70,14 @@ def planned_links(text: str, routes: dict[str, tuple[str, str]]) -> str:
     return LINK.sub(replace, text)
 
 
-def activate_routes(root: Path, routes) -> int:
+def activate_routes(root: Path, routes, *, fallback_tags=None, extra_documents=()) -> int:
     """Schaltet Nutzerseiten und aktive Zuordnung auf dieselben geprüften Ausgabeziele."""
+    registry = root / "scripts/scoped-release-assets.json"
+    data = json.loads(registry.read_text())
+    fallback_tags = fallback_tags or {}
+    for asset, choices in routes.items():
+        if data["assets"].get(asset, fallback_tags.get(asset)) not in choices:
+            raise ValueError(f"{asset}: Diese Aktivierung würde einen anderen Paketstand überschreiben")
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
     total = 0
     for relative in tracked:
@@ -64,7 +86,7 @@ def activate_routes(root: Path, routes) -> int:
             continue
         if not (path.name == "README.md" or path.suffix.lower() == ".html"
                 or path.parts[0] in {"skills-index", "vergaberecht-werkstatt"} and path.suffix == ".md"
-                or relative in {"SKILLS.md", "ASSET_INDEX.md"}):
+                or relative in {"SKILLS.md", "ASSET_INDEX.md"} or relative in extra_documents):
             continue
         file = root / path
         content = file.read_bytes()
@@ -74,9 +96,7 @@ def activate_routes(root: Path, routes) -> int:
         if content != updated:
             file.write_bytes(updated)
             total += 1
-    registry = root / "scripts/scoped-release-assets.json"
-    data = json.loads(registry.read_text())
-    if any(data["assets"][asset] != pair[1] for asset, pair in routes.items()):
+    if any(data["assets"].get(asset) != pair[1] for asset, pair in routes.items()):
         data["assets"].update({asset: pair[1] for asset, pair in routes.items()})
         registry.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
         total += 1

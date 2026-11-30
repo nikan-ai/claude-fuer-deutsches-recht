@@ -8,6 +8,8 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+from vergabestelle_revision import previous as before_vergabestelle
+from werkstatt_edition import previous as before_workshop
 import runpy
 import sys
 import tempfile
@@ -32,6 +34,10 @@ def load(name):
 V = load('validate-prompt-routing-autarky')
 M = load('generate-megaprompt')
 U = load('generate-unified-mini-prompts')
+
+
+def workshop_predecessor(name):
+    return before_workshop(ROOT, name, (ROOT / name).read_bytes())
 
 
 def prompt_before_ci_followup(path, expected_sha256, followup=None):
@@ -61,13 +67,13 @@ def prompt_before_ci_followup(path, expected_sha256, followup=None):
     snapshot = 'quality/hauptskills-2026-11-18/vergabefortfuehrung-ci-vorfassungen/' + path + '.gz'
     generator = 'vergaberecht-werkstatt/scripts/generate-megaprompt.py'
     if (row.get('before_snapshot') != snapshot or row.get('before_sha256') != expected_sha256
-            or row.get('generator') != generator or row.get('generator_sha256') != sha((ROOT / generator).read_bytes())):
+            or row.get('generator') != generator or row.get('generator_sha256') != sha(workshop_predecessor(generator))):
         raise ValueError('Folgestufe passt nicht zu Vorfassung und Generator')
     archive = (ROOT / snapshot).read_bytes()
     if sha(archive) != row.get('before_snapshot_sha256'):
         raise ValueError('Zwischenarchiv verändert')
     before = gzip.decompress(archive)
-    current = (ROOT / path).read_bytes()
+    current = before_vergabestelle(ROOT, path, workshop_predecessor(path))
     if sha(before) != expected_sha256 or sha(current) != row.get('after_sha256') or before == current:
         raise ValueError('Vergabeprompt-Folgestufe nicht bytegenau gebunden')
     return before
@@ -110,6 +116,21 @@ def verified_previous_prompt_bytes(revision=None):
 
 
 class ModuleRoutingTests(unittest.TestCase):
+    def test_jeder_vergabestellenskill_hat_einen_fall_mit_arbeitsunterlagen(self):
+        role = 'vergabestelle-behoerden'
+        collection = NESTED / role / 'Interstate AG'
+        profile = json.loads((ROOT / 'quality/evals' / f'{role}.json').read_text())
+        cases = [case for case in profile['cases'] if case['id'].startswith('interstate-')]
+        self.assertEqual({case['target_skill'] for case in cases}, set(V.skill_names(role)))
+        for case in cases:
+            with self.subTest(fall=case['id']):
+                files = [ROOT / name for name in case['input_files']]
+                self.assertGreaterEqual(len(files), 2)
+                for path in files:
+                    self.assertTrue(path.is_file(), path)
+                    self.assertEqual(path.parent.parent.parent, collection)
+                    self.assertIn(path.parent.name, {'Grundakte', 'Nachreichungen'})
+
     def test_full_module_inventory_is_separate_from_small_active_menu(self):
         for role, modules, priorities in [('vergabestelle-behoerden', 122, 51), ('bieter-unternehmen', 113, 49), ('konkurrenten-rechtsschutz', 20, 20)]:
             with self.subTest(role=role):
@@ -164,7 +185,7 @@ class ModuleRoutingTests(unittest.TestCase):
         audit = json.loads((ROOT / PREVIOUS_AUDIT).read_text())
         previous = verified_previous_prompt_bytes()
         for record in audit['files']:
-            audited = previous[record['path']] if record['path'] in previous else (ROOT / record['path']).read_bytes()
+            audited = previous[record['path']] if record['path'] in previous else workshop_predecessor(record['path'])
             self.assertEqual(engine['sha'](audited), record['sha256'])
             self.assertEqual(engine['sha'](engine['restore_original'](audited, record['edits'])), record['original_sha256'])
 

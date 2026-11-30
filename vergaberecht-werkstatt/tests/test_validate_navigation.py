@@ -19,6 +19,20 @@ SPEC.loader.exec_module(navigation)
 
 
 class NavigationParserTests(unittest.TestCase):
+    def test_procurement_tasks_precede_downloads_and_open_the_specialist_library(self) -> None:
+        text = (ROOT / "vergabestelle-behoerden/README.md").read_text(encoding="utf-8")
+        errors = []
+        menu = navigation.procurement_menu(text, errors)
+        self.assertEqual(errors, [])
+        for skill in (ROOT / "vergabestelle-behoerden/skills").glob("*/SKILL.md"):
+            with self.subTest(skill=skill.parent.name):
+                self.assertIn(navigation.markdown_download(skill.relative_to(ROOT).as_posix()), menu)
+        for broken in (text.replace("(FACHMODULE.md)", "(anderer-ordner.md)"),
+                       "<!-- BEGIN plugin-sofort-download-section (autogen) -->\n" + text):
+            errors = []
+            navigation.procurement_menu(broken, errors)
+            self.assertTrue(errors)
+
     def test_only_navigable_markdown_links_are_returned(self) -> None:
         text = """
 [Direkt](./01_akte.md "Aktenstück")
@@ -56,10 +70,23 @@ class NavigationParserTests(unittest.TestCase):
         with patch.object(navigation, "plugin_download", return_value=current) as resolver:
             self.assertEqual(navigation.asset_download(f"{role}.zip"), current)
             resolver.assert_called_once_with(role)
-            for asset in ("alle-skills-markdown.zip", "bieter-unternehmen-unified-mini-prompt.md",
+            for asset in ("alle-skills-markdown.zip",
                           "testakte-it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung.zip"):
                 self.assertEqual(navigation.asset_download(asset), f"{navigation.RELEASE_BASE}/{asset}")
             resolver.assert_called_once_with(role)
+
+    def test_einzelprompts_fuehren_zur_bearbeitbaren_datei_ihrer_rolle(self):
+        for role, suffix in navigation.PROMPT_SUFFIXES.items():
+            for name, source in (
+                (f"{role}-unified-mini-prompt.md", f"unified-mini-prompts/{role}.md"),
+                (f"vergaberecht-arbeitsprompt-{suffix}.md", f"vergaberecht-arbeitsprompt-{suffix}.md"),
+                (f"vergaberecht-kurzprompt-{suffix}.md", f"vergaberecht-kurzprompt-{suffix}.md"),
+            ):
+                with self.subTest(asset=name):
+                    url = navigation.markdown_download(source)
+                    self.assertTrue((ROOT / source).is_file())
+                    self.assertEqual(navigation.asset_download(name), url)
+                    self.assertEqual(navigation.linked_release_assets(f"[Datei]({url})"), {name})
 
     def test_source_edition_rejects_foreign_tag_duplicate_cases_or_missing_role(self):
         source = json.loads((ROOT / "source-import.json").read_text())

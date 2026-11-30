@@ -16,11 +16,12 @@ Downloadsektionen zu erneuern.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
 
-from release_routing import case_asset_url, companion_cases, rewrite_case_asset_urls
+from release_routing import KUENDIGUNG_PLUGIN_DOWNLOADS, KUENDIGUNG_ZENTRAL, RAW_MAIN, case_asset_url, companion_cases, rewrite_case_asset_urls
 from testakte_einzelpdf_common import expected_arcnames
 from testakte_disclaimer import NOTICE_MARKDOWN
 from testakte_grundakte import selection
@@ -43,6 +44,29 @@ MARKER_END = "<!-- END gesamt-pdf-section (autogen) -->"
 
 
 from akteneingang.verweise import central_row
+
+
+def editable_template_rows(slug: str) -> str:
+    sources = REPO_ROOT / "scripts/data/insolvenz-arbeitsvorlagen"
+    case = sources / "faelle" / f"{slug}.json"
+    if not case.is_file():
+        return ""
+    forms = json.loads(case.read_text(encoding="utf-8"))
+    if isinstance(forms, dict):
+        forms = [forms]
+    agreement = json.loads((sources / "asset-deal.json").read_text(encoding="utf-8"))
+    asset_case = slug == "insolvenz-asset-deal-chaincortex-ai-berlin"
+    ordered = [agreement, *forms] if asset_case else [*forms, agreement]
+    rows = []
+    for form in ordered:
+        extension = form.get("format", "docx")
+        title = form["titel"].replace("|", "–")
+        filename = form["slug"] + "." + extension
+        label = "Blankovertrag" if form is agreement else "Arbeitsvorlage"
+        if form is agreement and not asset_case:
+            label = "Zusätzlicher Blankovertrag für einen Asset Deal"
+        rows.append(f"| **{label} zum Ausfüllen** | {extension.upper()} | [{title}](Arbeitsvorlagen/{filename}?raw=true) |")
+    return "\n".join(rows)
 
 
 def section_block(slug: str, pdf_rel: str | None, has_einzelpdf: bool = False) -> str:
@@ -70,9 +94,9 @@ def section_block(slug: str, pdf_rel: str | None, has_einzelpdf: bool = False) -
             + einzel_intro
         )
         if source_zip_includes_gesamt_pdf(TESTAKTEN_DIR / slug):
-            trailer = "Die ZIP-Links laden den zuletzt veröffentlichten Release. Das Gesamt-PDF ist auch im Akten-ZIP enthalten; für eine einheitliche Arbeitsfassung genügt deshalb dieses Archiv. Der hier verlinkte Repository-Stand kann zwischen Releases bereits neuer sein."
+            trailer = "Die ZIP-Links führen zur veröffentlichten Aktenfassung. Das Gesamt-PDF ist auch im Akten-ZIP enthalten; für eine einheitliche Arbeitsfassung genügt deshalb dieses Archiv. Die Fallseite verlinkt die einzelnen Unterlagen."
         else:
-            trailer = "Die ZIP-Links laden den zuletzt veröffentlichten Release. Das Originalformat-ZIP enthält ausschließlich die nativen Aktenstücke und README.txt; das Gesamt-PDF und eine Lösung sind darin nicht enthalten. Der hier verlinkte Repository-Stand kann zwischen Releases bereits neuer sein."
+            trailer = "Die ZIP-Links führen zur veröffentlichten Aktenfassung. Das Originalformat-ZIP enthält ausschließlich die nativen Aktenstücke und README.txt; das Gesamt-PDF und eine Lösung sind darin nicht enthalten. Die Fallseite verlinkt die einzelnen Unterlagen."
     else:
         rows = (
             f"| Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-{slug}.zip]({zip_url}) |"
@@ -82,7 +106,7 @@ def section_block(slug: str, pdf_rel: str | None, has_einzelpdf: bool = False) -
             "Dieses Aktenpaket gibt es als Akten-ZIP zum Direkt-Download. Es enthält die nativen Originaldateien wie DOCX, Tabellen, E-Mails, Fotos und PDFs, aber kein Markdown. Sämtliche Dateien liegen ohne Unterordner unmittelbar auf der ZIP-Wurzelebene."
             + einzel_intro
         )
-        trailer = "Die ZIP-Links laden den zuletzt veröffentlichten Release. Der Repository-Stand kann zwischen Releases bereits neuer sein."
+        trailer = "Die ZIP-Links führen zur veröffentlichten Aktenfassung."
     english = "English: The original-format ZIP contains the working files directly at archive root, without subfolders or Markdown."
     if preserves_directories(Path(slug)):
         formats = 'drei' if pdf_rel is not None and has_einzelpdf else 'zwei'
@@ -150,6 +174,14 @@ def section_block(slug: str, pdf_rel: str | None, has_einzelpdf: bool = False) -
                    "für die Nachbesprechung getrennt bereit.")
         english = ("English: Start with the `Grundakte` folder in the original-format ZIP. It contains "
                    "the selected intake records. Later procedural documents are outside that folder.")
+    if slug == 'inkasso-zahlungsklage-modefuchs':
+        intro = ('Öffnen Sie im Originalformat-ZIP zuerst `Grundakte`. Dort liegen die Rechnung über '
+                 '698 Euro, die Mahnungen, die Abtretung und die Zahlungsbelege. Vergleichen Sie die '
+                 'Empfänger und Verwendungszwecke mit den E-Mails zur Weiterleitung. Die Schriftsätze '
+                 'und das bearbeitbare Forderungskonto finden Sie außerhalb der Grundakte.')
+        english = ('English: Start with `Grundakte` in the original-format ZIP. Match the invoice for '
+                   '698 euros to the reminders, assignment, payment records and forwarding emails. '
+                   'The pleadings and editable account are outside that folder.')
     if slug == 'bauunternehmer-einkauf-brandschutztueren-krimpfort':
         intro = ('Öffnen Sie im Originalformat-ZIP zuerst `Grundakte`. Unter `00_LV_Entstehung` liegen '
                  'Planung, Markterkundung und LV-Freigabe. In der Grundakte finden Sie außerdem das gemeinsame '
@@ -168,14 +200,14 @@ def section_block(slug: str, pdf_rel: str | None, has_einzelpdf: bool = False) -
     if has_einzelpdf:
         english += " Choose the individual-PDF ZIP to review each document separately."
     if slug not in selection()["central"]:
-        english += " These are practice documents, not an installable plugin. ZIP links refer to the latest published release."
+        english += " These are practice documents, not an installable plugin. ZIP links point to the published case files."
     if slug in companion_cases():
         trailer = trailer.replace(
-            "Die ZIP-Links laden den zuletzt veröffentlichten Release.",
+            "Die ZIP-Links führen zur veröffentlichten Aktenfassung.",
             "Die ZIP-Links laden den zur angegebenen Marketplace-Version gehörenden Akten-Begleitrelease.",
         )
         english = english.replace(
-            "ZIP links refer to the latest published release.",
+            "ZIP links point to the published case files.",
             "ZIP links refer to the case companion release for the stated marketplace version.",
         )
     if slug == 'autohaus-boeblingen':
@@ -202,9 +234,35 @@ def section_block(slug: str, pdf_rel: str | None, has_einzelpdf: bool = False) -
         english = ('The core file contains 37 records in three stages. Choose the combined PDF to read them '
                    'in order or one of the two core ZIPs to work through the folders. The extended case '
                    'contains 43 records, available as original files or as a print package.')
+    if slug == "betriebsvereinbarung-copilot-maschinenbau-kassel":
+        intro = ("Beginnen Sie mit der `Grundakte`. Ziehen Sie die `Nachreichungen` für den weiteren "
+                 "Verhandlungsverlauf heran. Im Originalformat-ZIP finden Sie außerdem die bearbeitbaren "
+                 "Word- und Excel-Dateien im Ordner `Arbeitsvorlagen`.")
+        trailer = ("Die Druckfassungen enthalten die Grundakte und die Nachreichungen. "
+                   "Für eigene Entwürfe verwenden Sie die Vorlagen aus dem Originalformat-ZIP.")
+        english = ("English: Start with the intake records in `Grundakte` and use `Nachreichungen` "
+                   "for the later negotiations. The print files contain these two sets of records. "
+                   "The original-format ZIP also includes editable Word and Excel templates in `Arbeitsvorlagen`.")
+    if slug in KUENDIGUNG_ZENTRAL:
+        intro = ("Öffnen Sie für das erste Mandantengespräch das Arbeits-ZIP mit Eingangspost. Unter "
+                 "`Grundakte/00_Posteingang` stehen die ersten Nachrichten und Belege. Die Prozessunterlagen "
+                 "in der Vollakte dienen der späteren Bearbeitung. Das kleinere Akten-ZIP enthält den "
+                 "ursprünglichen Unterlagenbestand mit einem eigenen Ordner für die Grundakte.")
+        trailer = "Das Druckpaket umfasst die vollständige Fallakte als Gesamt-PDF und als einzelne Lesefassungen."
+        english = ("English: Start with the correspondence under `Grundakte/00_Posteingang` in the complete working file. "
+                   "The smaller source ZIP contains the original records. The print bundle includes the complete case.")
+        if slug.startswith("arbeitsrecht-muster-seewerk-"):
+            url = f"{RAW_MAIN}/{KUENDIGUNG_PLUGIN_DOWNLOADS}/testakte-{slug}-anlagen-k1-k14.zip"
+            rows += f"\n| Anlagen K1 bis K14 | ZIP | [Vierzehn geordnete Anlagen-PDFs]({url}) |"
     intake_row = central_row(slug)
     if intake_row:
         rows = intake_row + "\n" + rows
+    templates = editable_template_rows(slug)
+    if templates:
+        rows = templates + "\n" + rows
+        intro = ("Öffnen Sie für Ihren Entwurf die leere Arbeitsvorlage aus der Tabelle und speichern Sie "
+                 "eine eigene Kopie. Entnehmen Sie die Angaben der Grundakte und tragen Sie sie "
+                 "in die markierten Felder oder freien Tabellenzeilen ein.\n\n" + intro)
     return f"""{MARKER_BEGIN}
 ## Akte komplett herunterladen
 

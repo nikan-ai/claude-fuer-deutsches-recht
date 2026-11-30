@@ -94,6 +94,89 @@ class QualityReleaseTests(unittest.TestCase):
         self.assertIn(tag, current.read_text())
         self.assertEqual(previous.read_text(), before)
 
+    def test_historical_package_cannot_replace_its_registered_successor(self):
+        from package_edition import activate_routes, edition_routes
+        version = "445.36.12"
+        successor = f"qualitaetsrunde-v{version}"
+        edition = "paketpflege-20261122"
+        asset = self.name + ".zip"
+        plan = {"edition": edition, "gruppen": {
+            self.version: {"vorgaenger": self.tag, "native": 1, "portable": 0}},
+            "unveraendert": [], "nachfolger": {asset: {"ausgabeversion": self.version, "tag": successor}}}
+        self.write("scripts/data/" + edition + ".json", json.dumps(plan))
+        self.write(".claude-plugin/marketplace.json", json.dumps({"plugins": [{"name": self.name, "version": version}]}))
+        route_file = "scripts/scoped-release-assets.json"
+        self.write(route_file, json.dumps({"assets": {asset: successor}}))
+        routes = edition_routes(self.root)
+        self.assertEqual(routes, {asset: (self.tag, edition + "-v" + self.version)})
+        with self.assertRaisesRegex(ValueError, "überschreiben"):
+            activate_routes(self.root, routes)
+        self.assertEqual(json.loads((self.root / route_file).read_text())["assets"][asset], successor)
+        self.write(route_file, json.dumps({"assets": {asset: "unbekannt-v" + version}}))
+        with self.assertRaisesRegex(ValueError, "Nachfolgetag"):
+            edition_routes(self.root)
+
+    def test_published_edition_retains_archived_plugins_and_rejects_same_size_substitution(self):
+        import hashlib
+        from package_edition import EDITION, edition_routes
+
+        membership = b"archiviert.zip\nbeispiel.zip\n"
+        group = {"vorgaenger": self.tag, "native": 2, "portable": 0,
+                 "archivnamen_sha256": hashlib.sha256(membership).hexdigest()}
+        self.write(f"scripts/data/{EDITION}.json", json.dumps({
+            "edition": EDITION, "gruppen": {self.version: group}, "unveraendert": [],
+        }))
+        self.write(".claude-plugin/marketplace.json", json.dumps({"plugins": [
+            {"name": name, "version": self.version} for name in [self.name, "anderes"]
+        ]}))
+        route_file = "scripts/scoped-release-assets.json"
+        routes = {"beispiel.zip": self.tag, "archiviert.zip": self.tag, "anderes.zip": "anderes-v" + self.version}
+        self.write(route_file, json.dumps({"assets": routes}))
+        self.assertEqual(set(edition_routes(self.root)), {"beispiel.zip", "archiviert.zip"})
+        routes["anderes.zip"] = routes.pop("archiviert.zip")
+        self.write(route_file, json.dumps({"assets": routes}))
+        with self.assertRaisesRegex(ValueError, "Archivnamen"):
+            edition_routes(self.root)
+
+    def test_staged_release_keeps_published_routes_until_activation(self):
+        import hashlib
+        from release_routing import RELEASE_BASE
+        next_version = "445.36.13"
+        next_tag = "qualitaetsrunde-v" + next_version
+        claimed = copy.deepcopy(self.scope)
+        claimed.update(tag=next_tag, version=next_version)
+        manifests = {}
+        for member in B.MANIFESTS:
+            path = self.root / self.source / member
+            data = B.versioned_manifest(json.loads(path.read_bytes()), self.version)
+            path.write_bytes(data)
+            manifests[member] = hashlib.sha256(data).hexdigest()
+        claimed["plugins"][0]["previous_release"] = {"tag": self.tag, "version": self.version, "manifests": manifests}
+        self.write("scripts/data/" + next_tag + "-scope.json", json.dumps(claimed))
+        readme = self.write(self.source + "/README.md", f"[Plugin]({RELEASE_BASE}/download/{self.tag}/{self.name}.zip)")
+        before = (self.root / self.source / B.MANIFESTS[0]).read_bytes()
+        B.build(self.dist, claimed, self.root)
+        self.assertEqual((self.root / self.source / B.MANIFESTS[0]).read_bytes(), before)
+        self.assertIn(self.tag, readme.read_text())
+        with zipfile.ZipFile(self.dist / (self.name + ".zip")) as archive:
+            self.assertEqual(json.loads(archive.read(B.MANIFESTS[0]))["version"], next_version)
+            self.assertIn(next_tag, archive.read("README.md").decode())
+        with self.assertRaisesRegex(ValueError, "registrierten Scope"):
+            B.validate_scope({**claimed, "title": "Unbestätigter Plan"}, self.root)
+        path = self.root / self.source / B.MANIFESTS[0]
+        path.write_bytes(B.versioned_manifest({**json.loads(before), "description": "andere Datei"}, self.version))
+        with self.assertRaisesRegex(ValueError, "Vorgängernachweis"):
+            B.validate_assets(self.dist, claimed, self.root)
+        path.write_bytes(before)
+        for member in B.MANIFESTS:
+            path = self.root / self.source / member
+            path.write_bytes(B.versioned_manifest(json.loads(path.read_bytes()), next_version))
+        for relative in (".claude-plugin/marketplace.json", "scripts/scoped-release-assets.json"):
+            path = self.root / relative
+            path.write_text(path.read_text().replace(self.version, next_version))
+        readme.write_text(readme.read_text().replace(self.tag, next_tag))
+        B.validate_assets(self.dist, claimed, self.root)
+
     def test_native_portable_manifests_fachtext_and_tool_are_byte_exact(self):
         report = self.build()
         self.assertEqual(len(list(self.dist.iterdir())), 6)
@@ -323,6 +406,22 @@ class QualityReleaseTests(unittest.TestCase):
         self.write(f"{self.source}/skills/zusaetzliche-frage/SKILL.md", "# Zusätzliche Frage\n")
         with self.assertRaisesRegex(ValueError, "1 bis 21 echte SKILL.md-Dateien, gefunden: 22"):
             B.build(self.dist.with_name("too-many"), self.scope, self.root)
+
+    def test_local_skill_links_resolve_encoded_paths_inside_package(self):
+        directory = self.root / self.source
+        skill = directory / "skills/vertrag-pruefen/SKILL.md"
+        original = skill.read_text()
+        self.write(f"{self.source}/references/Fälle mit Anlagen.md", "# Fall")
+        for relative, valid in (("../../references/F%C3%A4lle%20mit%20Anlagen.md", True),
+                                ("../../references/Falsche%20Anlagen.md", False),
+                                ("../../%2E%2E/ausserhalb.md", False)):
+            skill.write_text(original + f"\n[Akte]({relative}#fall)\n")
+            with self.subTest(relative=relative):
+                if valid:
+                    B.verify_reachability(B.source_files(self.root, directory))
+                else:
+                    with self.assertRaisesRegex(ValueError, "Paketverweis fehlt oder verlässt"):
+                        B.verify_reachability(B.source_files(self.root, directory))
 
     def test_orphaned_fachtext_cannot_ship(self):
         directory = self.root / self.source
