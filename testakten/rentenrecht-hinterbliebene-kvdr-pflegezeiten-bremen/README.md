@@ -15,7 +15,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-q-s.md#fall-rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen_gesamt.pdf`](gesamt-pdf/rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-rentenrecht-hinterbliebene-kvdr-pflegezeiten-bremen-einzelpdfs.zip) |
@@ -34,7 +34,7 @@ Helga Bruns, 68, ist seit dem 21.04.2026 verwitwet. Die DRV Oldenburg-Bremen bew
 
 Die Akte verlangt die saubere Trennung von Sterbevierteljahr und Einkommensanrechnung, die beitragsrechtliche Einordnung dreier Zahlungsströme in der KVdR und die Aufklärung der Pflegebeitragslücken samt Zuordnungsfrage.
 
-Neu hinzugekommen ist ein vierter Streitpunkt: Die Weser Krankenkasse stellt nach dem Tod des Ehemannes die KVdR-Pflichtmitgliedschaft der Mandantin selbst in Frage und droht mit dem Wechsel in die deutlich teurere freiwillige Versicherung. Sie zählt für die Vorversicherungszeit nur die gesetzlich belegten Monate und übergeht die Kindererziehung der drei Kinder Anke, Torben und Wiebke. Ob die Neun-Zehntel-Belegung erfüllt ist, entscheidet sich rechnerisch an dieser Anrechnung.
+Auch die Mitgliedschaft selbst ist streitig. Die Weser Krankenkasse stellt nach dem Tod des Ehemannes die KVdR-Pflichtmitgliedschaft der Mandantin selbst in Frage und droht mit dem Wechsel in die deutlich teurere freiwillige Versicherung. Sie zählt für die Vorversicherungszeit nur die gesetzlich belegten Monate und übergeht die Kindererziehung der drei Kinder Anke, Torben und Wiebke. Ob die Neun-Zehntel-Belegung erfüllt ist, entscheidet sich rechnerisch an dieser Anrechnung.
 
 ## Aktenstruktur
 

@@ -11,6 +11,8 @@
 
 [Testakten-Übersicht](../README.md) · [Repository-Start](../../README.md) · [Plugin-Katalog](../../README.md#was-ist-drin) · [Download-Index](../../ASSET_INDEX.md)
 
+Öffnen Sie für Ihren Entwurf die leere Arbeitsvorlage aus der Tabelle und speichern Sie eine eigene Kopie. Entnehmen Sie die Angaben der Grundakte und tragen Sie sie in die markierten Felder oder freien Tabellenzeilen ein.
+
 Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den Ordner `Grundakte`. Dort stehen die ausgewählten Eingangsunterlagen und Belege. Falls ein Rechtsbehelf vorzubereiten ist, kann der zugrunde liegende Ausgangsbescheid dazugehören. Die weiteren Aktenstücke liegen außerhalb der Grundakte. Die vollständige Lesefassung ist separat abrufbar. Das Einzel-PDF-ZIP dient der Durchsicht der vollständigen Akte.
 
 > Diese Testakte wurde mit KI generiert und ist ein Experiment. Benutzung auf eigene Verantwortung und eigene Gefahr.
@@ -19,9 +21,13 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-fintech-darlehen-vertragsuebernahme-bremen.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-fintech-darlehen-vertragsuebernahme-bremen.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/insolvenz-arbeitsvorlagen-v1.0.0/lebensakte-fintech-darlehen-vertragsuebernahme-bremen.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-fintech-darlehen-vertragsuebernahme-bremen.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-c-f.md#fall-fintech-darlehen-vertragsuebernahme-bremen) |
+| **Arbeitsvorlage zum Ausfüllen** | DOCX | [Auskunftsersuchen zu Darlehensübertragung und Zahlungswegen](Arbeitsvorlagen/nachforderung-zahlungswege.docx?raw=true) |
+| **Arbeitsvorlage zum Ausfüllen** | XLSX | [Darlehenszahlungen, Stichtagsstatus und Kenntnisstände](Arbeitsvorlagen/darlehenszahlungen-und-kenntnis.xlsx?raw=true) |
+| **Zusätzlicher Blankovertrag für einen Asset Deal zum Ausfüllen** | DOCX | [Unternehmenskaufvertrag über einzelne Vermögenswerte aus der Insolvenzmasse](Arbeitsvorlagen/asset-purchase-agreement-blanko.docx?raw=true) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/insolvenz-arbeitsvorlagen-v1.0.0/lebensakte-fintech-darlehen-vertragsuebernahme-bremen.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-fintech-darlehen-vertragsuebernahme-bremen.zip) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/fintech-darlehen-vertragsuebernahme-bremen_gesamt.pdf`](gesamt-pdf/fintech-darlehen-vertragsuebernahme-bremen_gesamt.pdf) |
-| Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-fintech-darlehen-vertragsuebernahme-bremen.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/insolvenz-arbeitsakten-v1.0.0/testakte-fintech-darlehen-vertragsuebernahme-bremen.zip) |
+| Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-fintech-darlehen-vertragsuebernahme-bremen.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/insolvenz-arbeitsvorlagen-v1.0.0/testakte-fintech-darlehen-vertragsuebernahme-bremen.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-fintech-darlehen-vertragsuebernahme-bremen-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/insolvenz-arbeitsakten-v1.0.0/testakte-fintech-darlehen-vertragsuebernahme-bremen-einzelpdfs.zip) |
 
 Die ZIP-Links führen zu den veröffentlichten Aktenfassungen. Die Gesamt-PDF steht für die Nachbesprechung getrennt bereit.
@@ -80,7 +86,7 @@ Die Klage stellt die bestimmten Zahlungs- und Auskunftsanträge vor die Begründ
 
 Der Regressionstest `scripts/test-fintech-bremen.py` prüft Seitenzahlen, Buchungswerte, Trennung der Arbeitsbereiche, native Dateien und die Übereinstimmung der Archive mit den Originalen. Eine menschliche juristische Freigabe oder ein Live-Versand wird durch diese Prüfungen nicht ersetzt.
 
-Mit `scripts/build-fintech-bremen-akte.py --pleadings-only` werden die Schriftsätze sowie die beiden davon abhängigen Blattzahlangaben reproduzierbar neu gesetzt. Der [Migrationsnachweis](../../scripts/fixtures/fintech-bremen/satz-migration-2026-11.json) hält die alten und neuen Dateihashes für genau fünf Aktenstücke sowie den Erhalt der Sachargumente fest; die historischen Hashlisten bleiben unverändert. `scripts/test-fintech-bremen-schriftsatzsatz.py` prüft die Form und weist die frühere Fassung zurück.
+Mit `scripts/build-fintech-bremen-akte.py --pleadings-only` werden die Schriftsätze sowie die beiden davon abhängigen Blattzahlangaben reproduzierbar neu gesetzt. Der [Prüfnachweis](../../scripts/fixtures/fintech-bremen/satz-migration-2026-11.json) dokumentiert Satz und Prüfsummen von fünf Aktenstücken. `scripts/test-fintech-bremen-schriftsatzsatz.py` prüft ihre Form.
 
 Mit `scripts/build-fintech-bremen-akte.py --supplements-only --qa-dir /tmp/fintech-expansion-qa/native` lassen sich nur die sieben Ergänzungen erzeugen. Der Aufruf prüft vorher und nachher die SHA-256-Werte der 35 bestehenden Dateien. `AKTEN_NODE` und `AKTEN_NODE_MODULES` können auf den bereitgestellten Node-/Artifact-tool-Laufzeitbestand zeigen. Die Arbeitsmappen enthalten echte Formeln mit geprüften Ergebniswerten; die Vorschauen und späteren ZIP-Prüfläufe werden außerhalb des Aktenordners abgelegt.
 

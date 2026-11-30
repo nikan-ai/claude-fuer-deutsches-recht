@@ -1,5 +1,7 @@
 # IT-SIG-2-Vergabe Landeshauptstadt Schwerin – Nachprüfungsverfahren VK
 
+**Fassungsstand.** Die Unterlagen in diesem Ordner nennen noch die Vergabekammer des Bundes und das OLG Düsseldorf. Die [fortgeschriebene Schweriner Fachakte](../../vergaberecht-werkstatt/testakten/it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung/README.md) führt das Verfahren vor der Vergabekammer Mecklenburg-Vorpommern und dem OLG Rostock bis zur Neuwertung.
+
 <!-- BEGIN gesamt-pdf-section (autogen) -->
 ## Akte komplett herunterladen
 
@@ -13,7 +15,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lebensakte-it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung.zip) · [Druckpaket 24](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lesepaket-24.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lebensakte-it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung.zip) · [Druckpaket 24](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lesepaket-24.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-g-k.md#fall-it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung_gesamt.pdf`](gesamt-pdf/it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/vergaberecht-werkstatt-v445.33.1/testakte-it-sig-2-vergabe-landeshauptstadt-schwerin-nachpruefung-einzelpdfs.zip) |
@@ -54,7 +56,7 @@ für die **Nahverkehr Schwerin GmbH** (KRITIS-Sektor Verkehr) – geschätzter A
 
 - Rechtsgrundlage: GWB §§ 97 ff., 160 ff.; VgV; BSI-Gesetz (BSIG); IT-SIG 2.0; NIS2-Richtlinie (Übergangsregelungen bis Oktober 2024)
 - KRITIS-Relevanz: Nahverkehr Schwerin GmbH = KRITIS-Betreiber Sektor Verkehr (§ 2 Abs. 10 BSIG)
-- Zuständigkeit VK: **Vergabekammer Bund**, VK 1 (BSI-relevante Ausschreibung, KRITIS-Sektor)
+- Für die Nachprüfung ist hier der Sitz der kommunalen Auftraggeberin maßgeblich. Der KRITIS-Bezug der Leistung begründet für sich allein keine Bundeszuständigkeit. Über die sofortige Beschwerde entscheidet das für den Sitz der Vergabekammer zuständige Oberlandesgericht. [§ 159 GWB](https://www.gesetze-im-internet.de/gwb/__159.html) · [§ 171 Abs. 3 GWB](https://www.gesetze-im-internet.de/gwb/__171.html)
 
 ### Kernkonflikte
 

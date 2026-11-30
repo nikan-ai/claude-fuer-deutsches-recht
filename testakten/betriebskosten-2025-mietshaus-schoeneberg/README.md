@@ -13,7 +13,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lebensakte-betriebskosten-2025-mietshaus-schoeneberg.zip) · [Druckpaket 09](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lesepaket-09.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lebensakte-betriebskosten-2025-mietshaus-schoeneberg.zip) · [Druckpaket 09](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lesepaket-09.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-a-b.md#fall-betriebskosten-2025-mietshaus-schoeneberg) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/betriebskosten-2025-mietshaus-schoeneberg_gesamt.pdf`](gesamt-pdf/betriebskosten-2025-mietshaus-schoeneberg_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-betriebskosten-2025-mietshaus-schoeneberg.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-pflegerecht-v1.0.0/testakte-betriebskosten-2025-mietshaus-schoeneberg.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-betriebskosten-2025-mietshaus-schoeneberg-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-betriebskosten-2025-mietshaus-schoeneberg-einzelpdfs.zip) |
@@ -65,7 +65,7 @@ English: The property company owns the whole building and handles the accounts i
 
 Die Grundsteuerunterlagen betreffen das gesamte Mietwohngrundstück. Die Belegsammlung enthält neben Unterlagen aus 2025 auch Vorjahresnachweise und später eingegangene Rechnungen; Rechnungsdatum, Leistungszeitraum und Zahlung sind jeweils gesonderte Angaben.
 
-Die ergänzten Eingänge stehen in `Belegnachtrag_2025_2026.csv`, die zugehörigen Überweisungen der Verwaltung in `Zahlungsdetails_Nachtraege.csv`. Restaurantunterlagen und Nachbarhaus bleiben an ihrer jeweiligen Empfänger- und Objektangabe erkennbar. Die schon versandte Abrechnung und die ursprüngliche Excel-Arbeitsmappe werden nicht nachträglich überschrieben. Die Akte enthält weiterhin keine ausgefüllte rechtliche Bewertungsmatrix.
+Die Eingänge stehen in `Belegnachtrag_2025_2026.csv`, die zugehörigen Überweisungen der Verwaltung in `Zahlungsdetails_Nachtraege.csv`. Restaurantunterlagen und Nachbarhaus bleiben an ihrer jeweiligen Empfänger- und Objektangabe erkennbar. Die schon versandte Abrechnung und die ursprüngliche Excel-Arbeitsmappe werden nicht nachträglich überschrieben. Die Akte enthält weiterhin keine ausgefüllte rechtliche Bewertungsmatrix.
 
 Kontaktangaben gehören zum dargestellten Vorgang und sind keine Empfehlung oder Aufforderung, Personen anzuschreiben oder Zahlungen auszuführen.
 

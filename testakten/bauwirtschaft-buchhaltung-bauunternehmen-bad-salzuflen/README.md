@@ -12,13 +12,15 @@ Rechnungs-, Leistungs- und Zahlungsabgleich eines regionalen Bauunternehmens mit
 
 <!-- BEGIN vertiefte-ausgabe-20261006 -->
 
-<!-- decimal-anchor --> <a id="vertiefte-ausgabe-vom-6-oktober-2026"></a>
+<a id="vertiefte-ausgabe-vom-6-oktober-2026"></a>
 
-## 1.2. Vertiefte Ausgabe vom 6. Oktober 2026
+<!-- decimal-anchor --> <a id="unterlagen-und-downloadformate"></a>
 
-**75 Originalunterlagen, darunter 7 bearbeitbare Excel-Arbeitsmappen.** Diese Ausgabe ergänzt 18 Aktenstücke. Die bisherigen Originale bleiben vollständig erhalten. Die neuen Mappen erläutern Eingaben, Quellen und Rechenwege; offene Angaben bleiben als solche erkennbar.
+## 1.2. Unterlagen und Downloadformate
 
-Die folgenden Downloads enthalten den vollständigen erweiterten Bestand. Der Fallstichtag steht in den Übergabeunterlagen; das Ausgabedatum macht daraus keine nachträgliche Kenntnis der Beteiligten.
+**75 Originalunterlagen, darunter 7 bearbeitbare Excel-Arbeitsmappen.** Die Arbeitsmappen erläutern Eingaben, Quellen und Rechenwege. Offene Angaben sind gekennzeichnet.
+
+Die Downloadtabelle führt zu den Originaldateien und Lesefassungen. Für Entscheidungen im Fall gilt der in den Übergabeunterlagen bezeichnete Stichtag.
 
 > Diese Testakte wurde mit KI generiert und ist ein Experiment. Benutzung auf eigene Verantwortung und eigene Gefahr.
 >
@@ -47,7 +49,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lebensakte-bauwirtschaft-buchhaltung-bauunternehmen-bad-salzuflen.zip) · [Druckpaket 06](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lesepaket-06.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lebensakte-bauwirtschaft-buchhaltung-bauunternehmen-bad-salzuflen.zip) · [Druckpaket 06](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lesepaket-06.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-a-b.md#fall-bauwirtschaft-buchhaltung-bauunternehmen-bad-salzuflen) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/bauwirtschaft-buchhaltung-bauunternehmen-bad-salzuflen_gesamt.pdf`](gesamt-pdf/bauwirtschaft-buchhaltung-bauunternehmen-bad-salzuflen_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-bauwirtschaft-buchhaltung-bauunternehmen-bad-salzuflen.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-pflegerecht-v1.0.0/testakte-bauwirtschaft-buchhaltung-bauunternehmen-bad-salzuflen.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-bauwirtschaft-buchhaltung-bauunternehmen-bad-salzuflen-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-bauwirtschaft-buchhaltung-bauunternehmen-bad-salzuflen-einzelpdfs.zip) |
@@ -158,7 +160,7 @@ Die steuerlichen Fallannahmen wurden am 25. September 2026 mit den amtlichen Ein
 
 ## 1.7. Ergänzende Excel-Arbeit
 
-Die ursprünglichen Dateien 24, 25 und 55 bleiben als historische Arbeitsstände unverändert. Die neuen Dateien führen deren Belegwege ausführlicher fort:
+Die Dateien 24, 25 und 55 zeigen den Stand vor dem Belegabgleich. Verfolgen Sie die Buchungen in den folgenden Arbeitsmappen.
 
 | Mappe | Was sie erklärt |
 | --- | --- |

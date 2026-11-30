@@ -1,5 +1,9 @@
 # Testakte 03 - Bauleistung Sanierung Stadthalle Musterstadt (Bieterseite)
 
+<!-- BEGIN Aktenarbeit -->
+[Arbeitsvermerk und Korrespondenz zu diesem Fall](https://github.com/Klotzkette/claude-fuer-deutsches-recht/blob/main/docs/downloads/aktenarbeit/faelle-t-z.md#fall-vergabewerkstatt-03-bauleistung-stadthalle-musterstadt)
+<!-- END Aktenarbeit -->
+
 > Diese Testakte wurde mit KI generiert und ist ein Experiment. Benutzung auf eigene Verantwortung und eigene Gefahr.
 >
 > This test case file was generated with AI and is an experiment. Use at your own responsibility and risk.
@@ -26,6 +30,10 @@ Das Gesamt-PDF eignet sich zum Lesen, Ausdrucken und für schnelle Durchsichten.
 Die ZIP-URL ist an den Komponentenstand gebunden. Außer README.txt mit dem Warnhinweis enthält das Arbeits-ZIP keine Textnotizen, Markdown-Quellen oder internen Bewertungsraster.
 
 <!-- END gesamt-pdf-section (autogen) -->
+
+## Auftrag der Vergabestelle
+
+Öffnen Sie die E-Mail im Mailprogramm. Der Prüfauftrag und die angehängten Originalunterlagen bilden einen eigenständigen Einstieg in diesen Fall. [E-Mail mit Originalanhängen herunterladen](https://raw.githubusercontent.com/Klotzkette/claude-fuer-deutsches-recht/main/vergaberecht-werkstatt/testakten/03-bauleistung-stadthalle-musterstadt/eml/00_pruefauftrag_vergabestelle.eml)
 
 Bauunternehmen Hochbau Mustermann GmbH aus Musterhausen erhält eine EU-weite Auftragsbekanntmachung der Stadt Musterstadt zur Sanierung der Stadthalle (Dach Fassade Heizung). Vertragsbeginn September 2026, Bauzeit 14 Monate. Der Bieter prüft Go-No-Go, baut das Angebot, gibt es ab und rügt einen erkennbaren Mangel in der Bekanntmachung.
 

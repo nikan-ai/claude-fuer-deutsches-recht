@@ -19,7 +19,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lebensakte-akha-wuerzburg-kreisstrassenbaum.zip) · [Druckpaket 02](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lesepaket-02.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lebensakte-akha-wuerzburg-kreisstrassenbaum.zip) · [Druckpaket 02](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-lebenswelt-v1.0.0/lesepaket-02.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-a-b.md#fall-akha-wuerzburg-kreisstrassenbaum) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/akha-wuerzburg-kreisstrassenbaum_gesamt.pdf`](gesamt-pdf/akha-wuerzburg-kreisstrassenbaum_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-akha-wuerzburg-kreisstrassenbaum.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-akha-wuerzburg-kreisstrassenbaum.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-akha-wuerzburg-kreisstrassenbaum-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-akha-wuerzburg-kreisstrassenbaum-einzelpdfs.zip) |
@@ -67,7 +67,7 @@ Versicherungsscheine, Selbstbehalte, Meldegrenzen und Rückversicherungspriorit�
 
 ## 1.5. Vertiefter Schriftwechsel und bearbeitbare Briefe
 
-20 Arbeitsdateien einschließlich der gesonderten Fassungen in Word und PDF. Das aktualisierte Gesamt-PDF umfasst 39 Seiten. Ein Brief in zwei Formaten und seine MIME-Anlage sind derselbe Beleg; sie dürfen weder als zusätzlicher Schaden noch als unabhängige Bestätigung gezählt werden. Die Akteneingänge und bisher vorhandenen Klageentwürfe bleiben erhalten. Neu hinzugekommene Unterlagen befinden sich unter `kommunikation-und-deckung`. Vorhandene Brief-PDFs erhalten ergänzende Word-Fassungen unter `briefvorlagen`, soweit solche Briefe bereits zur Akte gehörten.
+20 Arbeitsdateien einschließlich der gesonderten Fassungen in Word und PDF. Das Gesamt-PDF umfasst 39 Seiten. Ein Brief, seine PDF-Fassung und die per E-Mail übermittelte Anlage zählen als ein Beleg. Den Schriftwechsel zur Deckung finden Sie unter `kommunikation-und-deckung`.
 
 Synthetischer Landkreis Mainleiten und synthetische Gemeinde Apfelried im für die Übung gesetzten Landgerichtsbezirk Würzburg. Die Kreisstraße ML 17 und sämtliche Anschriften sind erfunden. Der Landkreis wird wegen eigener Organisations- und Kontrollversäumnisse verklagt; ein privatrechtlicher Dienstleistungsvertrag verschiebt die Straßenbaulast nicht. Die Verletzte hat keinen Anspruch gegen AKHA oder den Rückversicherer aus deren interner Abrechnung. Unbezifferter Schmerzensgeldantrag mit 90.000 EUR Orientierung; bezifferter materieller Schaden 22.730 EUR; Feststellung weiterer eigener materieller Schäden, soweit noch nicht vom Zahlungsantrag erfasst. Kein Verfahren eingeleitet. Reserven sind keine anerkannten Forderungen.
 

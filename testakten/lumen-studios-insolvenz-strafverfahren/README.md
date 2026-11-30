@@ -13,7 +13,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-lumen-studios-insolvenz-strafverfahren.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-lumen-studios-insolvenz-strafverfahren.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-lumen-studios-insolvenz-strafverfahren.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-lumen-studios-insolvenz-strafverfahren.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-l-p.md#fall-lumen-studios-insolvenz-strafverfahren) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/lumen-studios-insolvenz-strafverfahren_gesamt.pdf`](gesamt-pdf/lumen-studios-insolvenz-strafverfahren_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-lumen-studios-insolvenz-strafverfahren.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-lumen-studios-insolvenz-strafverfahren.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-lumen-studios-insolvenz-strafverfahren-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-lumen-studios-insolvenz-strafverfahren-einzelpdfs.zip) |
@@ -91,7 +91,9 @@ Diese Akte wird separat als ZIP-Datei aus dem GitHub-Release bereitgestellt. Das
 | I — Insolvenz | Handelsregisterauszug, Gesellschafterliste, Eigenantrag Weber, Antrag Richter auf Rücknahme, Beschlüsse, Gutachten Dr. Bergmann, Abweisungsbeschluss § 26, HR-Mitteilung |
 | II — Ermittlung / Straf | Mitteilung Insolvenzgericht → StA, Einleitungsverfügung, Anhörungsbogen, Vernehmungsprotokolle (Dr. Bergmann, StB Hartmann), StA-Vermerke (Buchführung, Kontobewegungen, Rechtliche Würdigung), BZR-Auszug, Schreiben RA Steinbach (2x), StA-Vermerke, Teileinstellung, Strafbefehlsantrag, Strafbefehl, Zustellungsurkunden + Einspruch |
 
-## Aktenstücke (Ausbau ab Nr. 10)
+<a id="aktenstücke-ausbau-ab-nr-10"></a>
+
+## Verfahrensunterlagen ab Nr. 10
 
 | Datei | Inhalt |
 | --- | --- |

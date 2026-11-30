@@ -1,5 +1,9 @@
 # Testakte 06 - Konkurrentenrechtsschutz Rechenzentrum Musterkreis
 
+<!-- BEGIN Aktenarbeit -->
+[Arbeitsvermerk und Korrespondenz zu diesem Fall](https://github.com/Klotzkette/claude-fuer-deutsches-recht/blob/main/docs/downloads/aktenarbeit/faelle-t-z.md#fall-vergabewerkstatt-06-konkurrentenrechtsschutz-rechenzentrum-musterkreis)
+<!-- END Aktenarbeit -->
+
 > Diese Testakte wurde mit KI generiert und ist ein Experiment. Benutzung auf eigene Verantwortung und eigene Gefahr.
 >
 > This test case file was generated with AI and is an experiment. Use at your own responsibility and risk.
@@ -26,6 +30,10 @@ Das Gesamt-PDF eignet sich zum Lesen, Ausdrucken und für schnelle Durchsichten.
 Die ZIP-URL ist an den Komponentenstand gebunden. Außer README.txt mit dem Warnhinweis enthält das Arbeits-ZIP keine Textnotizen, Markdown-Quellen oder internen Bewertungsraster.
 
 <!-- END gesamt-pdf-section (autogen) -->
+
+## Auftrag der Vergabestelle
+
+Öffnen Sie die E-Mail im Mailprogramm. Der Prüfauftrag und die angehängten Originalunterlagen bilden einen eigenständigen Einstieg in diesen Fall. [E-Mail mit Originalanhängen herunterladen](https://raw.githubusercontent.com/Klotzkette/claude-fuer-deutsches-recht/main/vergaberecht-werkstatt/testakten/06-konkurrentenrechtsschutz-rechenzentrum-musterkreis/eml/00_pruefauftrag_vergabestelle.eml)
 
 Diese Testakte gehört zum Plugin `konkurrenten-rechtsschutz`. Sie bildet einen Konkurrentenangriff im EU-weiten Vergabeverfahren für einen Rechenzentrums- und Cloud-Betrieb ab. Die unterlegene Bieterin Datacenter Westfalen GmbH will die Zuschlagserteilung an die CloudNord AG stoppen, weil die Wertung, die Referenzen des Zuschlagsprätendenten und die Behandlung einer nachgereichten Betriebsbeschreibung angreifbar sind.
 

@@ -13,7 +13,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-arbeitsrecht-kuendigungsdrama-koerber-werk.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-arbeitsrecht-kuendigungsdrama-koerber-werk.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-arbeitsrecht-kuendigungsdrama-koerber-werk.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-arbeitsrecht-kuendigungsdrama-koerber-werk.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-a-b.md#fall-arbeitsrecht-kuendigungsdrama-koerber-werk) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/arbeitsrecht-kuendigungsdrama-koerber-werk_gesamt.pdf`](gesamt-pdf/arbeitsrecht-kuendigungsdrama-koerber-werk_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-arbeitsrecht-kuendigungsdrama-koerber-werk.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-arbeitsrecht-kuendigungsdrama-koerber-werk.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-arbeitsrecht-kuendigungsdrama-koerber-werk-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-arbeitsrecht-kuendigungsdrama-koerber-werk-einzelpdfs.zip) |
@@ -131,7 +131,9 @@ Arbeitsakte zum Plugin `fachanwalt-arbeitsrecht`.
 - `2025-05-22_betriebsrat_an_gf_widerspruch.eml` — BR-Widerspruch per E-Mail
 - `2025-05-23_branitz_an_koerber_freistellung.eml` — Gesonderte Nachricht zu Freistellung und Rückgabe der Arbeitsmittel
 
-## Neue Beteiligte (Datenkern)
+<a id="neue-beteiligte-datenkern"></a>
+
+## Beteiligte im Personalverfahren
 
 | Person | Rolle |
 |--------|-------|
@@ -166,7 +168,7 @@ Arbeitsakte zum Plugin `fachanwalt-arbeitsrecht`.
 
 ## Weitere Unterlagen im Mandat
 
-Der Nachtrag vom 2. Juni dokumentiert, was Stellenplan, Aufgabenverteilung und lokale Freigabeansicht jeweils zeigen. Die Vollakte enthält die bisherige Originalfassung und beide zusätzlichen Belege im Ordner `Nachlieferung`. Die separat angebotenen PDF-Fassungen zeigen den vorherigen Aktenstand.
+Der Nachtrag vom 2. Juni dokumentiert, was Stellenplan, Aufgabenverteilung und lokale Freigabeansicht jeweils zeigen. Die Vollakte enthält die Aktenunterlagen und die beiden Belege im Ordner `Nachlieferung`. Die separaten PDF-Fassungen zeigen den Fall vor dem Eingang der beiden Belege.
 
 > Diese Testakte wurde mit KI generiert und ist ein Experiment. Benutzung auf eigene Verantwortung und eigene Gefahr.
 >

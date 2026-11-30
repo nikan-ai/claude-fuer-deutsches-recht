@@ -17,7 +17,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-arbeitsrecht-asset-deal-50-vertraege-berlin.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-arbeitsrecht-asset-deal-50-vertraege-berlin.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-arbeitsrecht-asset-deal-50-vertraege-berlin.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-arbeitsrecht-asset-deal-50-vertraege-berlin.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-a-b.md#fall-arbeitsrecht-asset-deal-50-vertraege-berlin) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/arbeitsrecht-asset-deal-50-vertraege-berlin_gesamt.pdf`](gesamt-pdf/arbeitsrecht-asset-deal-50-vertraege-berlin_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-arbeitsrecht-asset-deal-50-vertraege-berlin.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-arbeitsrecht-asset-deal-50-vertraege-berlin.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-arbeitsrecht-asset-deal-50-vertraege-berlin-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-arbeitsrecht-asset-deal-50-vertraege-berlin-einzelpdfs.zip) |
@@ -36,7 +36,7 @@ English: Start with the `Grundakte` folder in the original-format ZIP. It contai
 
 Die Innovation Systems GmbH entwickelt in Berlin Software, Sensorik und zivile Inspektionsdrohnen. Nach der Insolvenzeröffnung am 1. September 2026 wird über den Erwerb des laufenden Betriebs verhandelt. Im Datenraum liegen 50 Arbeitsverträge, zwei gesonderte Geschäftsführeranstellungen und die bis zum 8. September 2026 eingegangenen Unterlagen. Der Erwerb ist noch nicht vollzogen.
 
-Die neun bereitgestellten Vertragsfassungen, darunter der Vertrag von Dr. Johanna Neumann, sind in erweiterter Form enthalten. Hinzu kommen 41 weitere Arbeitsverträge mit eigenen Aufgabenbeschreibungen und unterschiedlichen Arbeitsbedingungen. Sechs Verträge sind englisch, zwei deutsch-englisch; die übrigen sind deutsch. Die Geschäftsführung gehört nicht zu den 50 Arbeitnehmerdatensätzen.
+Zu den 50 Arbeitsverträgen gehört der Vertrag von Dr. Johanna Neumann. Vergleichen Sie Aufgabenbeschreibungen und Arbeitsbedingungen der Beschäftigten. Sechs Verträge sind englisch, zwei deutsch-englisch; die übrigen sind deutsch. Die Geschäftsführung gehört nicht zu den 50 Arbeitnehmerdatensätzen.
 
 Zugeordnet zu [Arbeitsrecht](../../arbeitsrecht/README.md), [Fachanwalt für Arbeitsrecht](../../fachanwalt-arbeitsrecht/README.md) und [Insolvenzrecht](../../insolvenzrecht/README.md). Die Akte ist Übungsmaterial, kein Vertragsmuster zur ungeprüften Verwendung.
 

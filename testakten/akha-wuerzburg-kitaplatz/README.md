@@ -19,7 +19,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-akha-wuerzburg-kitaplatz.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-akha-wuerzburg-kitaplatz.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-akha-wuerzburg-kitaplatz.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-akha-wuerzburg-kitaplatz.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-a-b.md#fall-akha-wuerzburg-kitaplatz) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/akha-wuerzburg-kitaplatz_gesamt.pdf`](gesamt-pdf/akha-wuerzburg-kitaplatz_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-akha-wuerzburg-kitaplatz.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-akha-wuerzburg-kitaplatz.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-akha-wuerzburg-kitaplatz-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-akha-wuerzburg-kitaplatz-einzelpdfs.zip) |
@@ -65,7 +65,7 @@ Versicherungsscheine, Selbstbehalte, Meldegrenzen und Rückversicherungspriorit�
 
 ## 1.5. Vertiefter Schriftwechsel und bearbeitbare Briefe
 
-19 Arbeitsdateien einschließlich der gesonderten Fassungen in Word und PDF. Das aktualisierte Gesamt-PDF umfasst 37 Seiten. Ein Brief in zwei Formaten und seine MIME-Anlage sind derselbe Beleg; sie dürfen weder als zusätzlicher Schaden noch als unabhängige Bestätigung gezählt werden. Die Akteneingänge und bisher vorhandenen Klageentwürfe bleiben erhalten. Neu hinzugekommene Unterlagen befinden sich unter `kommunikation-und-deckung`. Vorhandene Brief-PDFs erhalten ergänzende Word-Fassungen unter `briefvorlagen`, soweit solche Briefe bereits zur Akte gehörten.
+19 Arbeitsdateien einschließlich der gesonderten Fassungen in Word und PDF. Das Gesamt-PDF umfasst 37 Seiten. Ein Brief, seine PDF-Fassung und die per E-Mail übermittelte Anlage zählen als ein Beleg. Den Schriftwechsel zur Deckung finden Sie unter `kommunikation-und-deckung`.
 
 Alle Personen, Unternehmen, Gemeinden, Landkreis und Versicherungsbedingungen sind erfunden. Der Landkreis Mainlaub ist eine Fallkonstruktion im Landgerichtsbezirk Würzburg; die kreisangehörige Gemeinde Quendelbrunn ist nicht die kreisfreie Stadt Würzburg. Vertragsbeträge und Meldeschwellen sind ausschließlich Szenarioannahmen, keine Angaben zu AKHA-Regeln. Die Klägerin verlangt eigenen Verdienstausfall, nicht den Förderanspruch des Kindes. Die nicht eingereichte Klage berücksichtigt den bis 05.10.2026 bekannten Sachstand. Der private Einzelvertrag des Versicherers hat eine eigene Rückdeckung; es wird kein direkter Familienanspruch gegen AKHA oder Rückversicherer behauptet. Der bereits durchgeführte verwaltungsgerichtliche Eilrechtsschutz ist in einem anwaltlichen Dokumentationsblatt beschrieben; es wird keine amtlich wirkende Gerichtsentscheidung nachgebaut.
 

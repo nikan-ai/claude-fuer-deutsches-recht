@@ -13,7 +13,7 @@ Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den
 
 | Was | Format | Quelle |
 | --- | --- | --- |
-| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-insolvenzforderungen-pistazienbrezeln-muenchen.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-insolvenzforderungen-pistazienbrezeln-muenchen.zip) |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-insolvenzforderungen-pistazienbrezeln-muenchen.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-insolvenzforderungen-pistazienbrezeln-muenchen.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-g-k.md#fall-insolvenzforderungen-pistazienbrezeln-muenchen) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/insolvenzforderungen-pistazienbrezeln-muenchen_gesamt.pdf`](gesamt-pdf/insolvenzforderungen-pistazienbrezeln-muenchen_gesamt.pdf) |
 | Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-insolvenzforderungen-pistazienbrezeln-muenchen.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-insolvenzforderungen-pistazienbrezeln-muenchen.zip) |
 | Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-insolvenzforderungen-pistazienbrezeln-muenchen-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-insolvenzforderungen-pistazienbrezeln-muenchen-einzelpdfs.zip) |
@@ -37,7 +37,7 @@ Elektronische Kontaktadressen verwenden reservierte `.example`-Domains und sind 
 
 32 eigenständige Arbeitsunterlagen: 22 Word-Dokumente, sieben E-Mails, zwei CSV-Dateien und eine Excel-Arbeitsmappe. Jeder Vertrag, jede Anmeldung und jede Rechnung bleibt ein eigenes Dokument. Kontoexport und Mietkonto enthalten Buchungen beziehungsweise Sollstellungen, keine abschließende Forderungsprüfung. Eine Lösungsmatrix ist nicht beigefügt.
 
-Ab Dokument 23 ergänzt ein möglicher Erwerb durch Isarkruste die Forderungsakte. Der nicht unterzeichnete Betriebskaufvertrag enthält ausformulierte Bestimmungen und noch zu vervollständigende Anlagen. Die Excel-Arbeitsmappe hält Inventar, Waren, Kunden, Verträge und Kennzeichen getrennt fest. Korrespondenz mit Vermieter, Webstudio und Kunden bildet den noch offenen Abstimmungsstand ab. Die Akte lässt sich damit sowohl für Forderungsprüfung als auch für die Vorbereitung eines Asset Deals verwenden, ohne einen abgeschlossenen Verkauf oder eine Musterlösung vorzugeben.
+Ab Dokument 23 geht es um den möglichen Betriebskauf durch Isarkruste. Der nicht unterzeichnete Betriebskaufvertrag enthält ausformulierte Bestimmungen und noch zu vervollständigende Anlagen. Die Excel-Arbeitsmappe hält Inventar, Waren, Kunden, Verträge und Kennzeichen getrennt fest. Korrespondenz mit Vermieter, Webstudio und Kunden bildet den noch offenen Abstimmungsstand ab. Die Akte lässt sich damit sowohl für Forderungsprüfung als auch für die Vorbereitung eines Asset Deals verwenden, ohne einen abgeschlossenen Verkauf oder eine Musterlösung vorzugeben.
 
 | Datei | Inhalt |
 | --- | --- |
