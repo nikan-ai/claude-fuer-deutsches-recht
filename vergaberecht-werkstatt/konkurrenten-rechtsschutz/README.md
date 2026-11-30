@@ -1,6 +1,12 @@
-# konkurrenten-rechtsschutz
+<a id="konkurrenten-rechtsschutz"></a>
 
-Für unterlegene Bieter und andere Wettbewerber: Prüfe Vergabeunterlagen, Ausschluss, Wertung oder Zuschlag und formuliere die beauftragte Rüge, den Nachprüfungsantrag oder die Beschwerde. Ausgangspunkt sind die vorliegende Akte und die drohende Frist; ein klarer Rechtsschutzauftrag benötigt weder ein vorgeschaltetes Dashboard noch eine erneute vollständige Fallaufnahme.
+# Vergaberechtsschutz für übergangene Unternehmen
+
+**Ihrem Unternehmen droht ein Ausschluss oder der Zuschlag an einen Mitbewerber?** Beginnen Sie mit dem eingegangenen Schreiben samt Versand- und Zugangsnachweis, den veröffentlichten Wertungsregeln und Ihrem eigenen Angebot. Daraus lässt sich prüfen, was nach der Akte angreifbar ist, welche Frist läuft und was Sie von der Vergabestelle verlangen können.
+
+Im Rechenzentrumsfall erhält Datacenter Westfalen 86,4 Punkte, CloudNord 91,2. Die Vorabinformation nennt die Ausfallsicherheit und das Betriebskonzept. Geben Sie zunächst eine mit Fundstellen belegte Rüge zur Prüfung in Auftrag. Ziehen Sie Nichtabhilfe, Akteneinsicht und Kammerentscheidung erst im jeweiligen Verfahrensstand hinzu. [Vorabinformation und Auswertung](../testakten/06-konkurrentenrechtsschutz-rechenzentrum-musterkreis/03_134_schreiben_auswertung.md) · [Fall Rechenzentrum](../testakten/06-konkurrentenrechtsschutz-rechenzentrum-musterkreis/README.md)
+
+<!-- END rollen-einstieg -->
 
 <!-- BEGIN plugin-sofort-download-section (autogen) -->
 [Öffentliche Startseite](../../README.md) | [Gesamtkatalog](../../SKILLS.md) | [Öffentlicher Skill-Index](../../skills-index/konkurrenten-rechtsschutz.md) | [Download-Index](../../ASSET_INDEX.md) | [Alle Testakten](../../testakten/README.md) | [Plugin-Dateien](.)
@@ -11,7 +17,7 @@ Für unterlegene Bieter und andere Wettbewerber: Prüfe Vergabeunterlagen, Aussc
 
 **1. Einmal installieren**
 
-- **Claude Desktop oder Cowork:** [`konkurrenten-rechtsschutz.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/paketpflege-20261122-v445.36.9/konkurrenten-rechtsschutz.zip) herunterladen. In `Customize`, `Plugins`, `+` die Funktion zum Hochladen eines eigenen Plugins wählen.
+- **Claude im Browser, in der Desktop-App oder in Cowork.** Laden Sie das [Rollen-ZIP](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/qualitaetsrunde-v445.36.19/konkurrenten-rechtsschutz.zip) herunter. Öffnen Sie `Customize` → `Plugins` und wählen Sie den Upload eines eigenen Plugins, wenn Ihr Konto ihn anbietet. Für Cowork öffnen Sie zuerst den Bereich `Cowork`.
 - **Claude Code:**
 
 ```text
@@ -21,6 +27,8 @@ Für unterlegene Bieter und andere Wettbewerber: Prüfe Vergabeunterlagen, Aussc
 ```
 
 Die Marketplace-Zeile ist nur beim ersten Plugin nötig. [Offizielle Installationshinweise](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
+
+**ChatGPT oder ein anderer Chat ohne Rollenplugin.** Fügen Sie den [Arbeitsprompt für Ihre Rolle](../vergaberecht-arbeitsprompt-konkurrenten.md) als Text ein oder hängen Sie die Datei mit den verfügbaren Aktenstücken an. [Anleitung für Chat und ChatGPT-Projekt](../README.md#mit-claude-chatgpt-oder-einem-anderen-system-arbeiten)
 
 **2. Fallunterlagen anhängen**
 
@@ -39,11 +47,11 @@ Die folgenden Dateien sind Alternativen für Chats ohne installiertes Plugin ode
 | --- | --- | --- |
 | Werkstatt (Markdown) | [konkurrenten-rechtsschutz-werkstatt.md](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=vergaberecht-werkstatt/konkurrenten-rechtsschutz/konkurrenten-rechtsschutz-werkstatt.md) | <a href="https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=vergaberecht-werkstatt/konkurrenten-rechtsschutz/konkurrenten-rechtsschutz-werkstatt.md" download="konkurrenten-rechtsschutz-werkstatt.md">Markdown herunterladen</a> |
 | Schnellstart (Markdown) | [konkurrenten-rechtsschutz-schnellstart.md](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=vergaberecht-werkstatt/konkurrenten-rechtsschutz/konkurrenten-rechtsschutz-schnellstart.md) | <a href="https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=vergaberecht-werkstatt/konkurrenten-rechtsschutz/konkurrenten-rechtsschutz-schnellstart.md" download="konkurrenten-rechtsschutz-schnellstart.md">Markdown herunterladen</a> |
-| Plugin mit Skills, Vorlagen und Referenzen | [Plugin-Dateien](./) | [`konkurrenten-rechtsschutz.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/paketpflege-20261122-v445.36.9/konkurrenten-rechtsschutz.zip) |
+| Plugin mit Skills, Vorlagen und Referenzen | [Plugin-Dateien](./) | [`konkurrenten-rechtsschutz.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/qualitaetsrunde-v445.36.19/konkurrenten-rechtsschutz.zip) |
 | Alle Skills dieser Marktrolle | [Skill-Detailseite](../skills-index/konkurrenten-rechtsschutz.md) | [`konkurrenten-rechtsschutz-skills-markdown.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/vergaberecht-werkstatt-v445.33.1/konkurrenten-rechtsschutz-skills-markdown.zip) |
-| Autarker Vollworkflow | [Arbeitsprompt](../vergaberecht-arbeitsprompt-konkurrenten.md) | [`vergaberecht-arbeitsprompt-konkurrenten.md`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/vergaberecht-werkstatt-v445.33.1/vergaberecht-arbeitsprompt-konkurrenten.md) |
-| Autarker Kurzprompt mit vertiefter Fallprüfung | [Kurzprompt](../vergaberecht-kurzprompt-konkurrenten.md) | [`vergaberecht-kurzprompt-konkurrenten.md`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/vergaberecht-werkstatt-v445.33.1/vergaberecht-kurzprompt-konkurrenten.md) |
-| Autarker Mini-Schnellstart bis 7.500 Zeichen | [Unified Mini Prompt](../unified-mini-prompts/konkurrenten-rechtsschutz.md) | [`konkurrenten-rechtsschutz-unified-mini-prompt.md`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/vergaberecht-werkstatt-v445.33.1/konkurrenten-rechtsschutz-unified-mini-prompt.md) |
+| Autarker Vollworkflow | [Arbeitsprompt](../vergaberecht-arbeitsprompt-konkurrenten.md) | [`vergaberecht-arbeitsprompt-konkurrenten.md`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=vergaberecht-werkstatt/vergaberecht-arbeitsprompt-konkurrenten.md) |
+| Autarker Kurzprompt mit vertiefter Fallprüfung | [Kurzprompt](../vergaberecht-kurzprompt-konkurrenten.md) | [`vergaberecht-kurzprompt-konkurrenten.md`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=vergaberecht-werkstatt/vergaberecht-kurzprompt-konkurrenten.md) |
+| Autarker Mini-Schnellstart bis 7.500 Zeichen | [Unified Mini Prompt](../unified-mini-prompts/konkurrenten-rechtsschutz.md) | [`konkurrenten-rechtsschutz-unified-mini-prompt.md`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=vergaberecht-werkstatt/unified-mini-prompts/konkurrenten-rechtsschutz.md) |
 
 </details>
 

@@ -1,6 +1,8 @@
 # 1. Den eigenen Sozialleistungsfall bearbeiten
 
-Mache verständlich, was an der Leistungsentscheidung geändert werden soll, und liefere den beauftragten Brief, Widerspruch oder gerichtlichen Antrag aus Sicht der betroffenen Person. Bei existenzieller Not ist Eilrechtsschutz nach Paragraf 86b SGG gesondert zu prüfen. Der vorhandene Anker BVerfG, Beschluss vom 12.05.2005, Az. 1 BvR 569/05, Rn. 24 bis 30, lenkt auf aktuelle Mittel, fällige Ausgaben und die Folgen des Wartens. Eine bloß vermutete frühere Unterstützung beweist keine heutige Bedarfsdeckung. Anspruchsvoraussetzungen und Glaubhaftmachung bleiben nötig; keine Tatsachen erfinden oder Erfolg zusagen. Quellenstand und persönliche Hilfe getrennt vom versandfertigen Text behandeln.
+Welche Leistung fehlt, für welchen Zeitraum und wie dringend wird sie gebraucht? Erarbeite aus Sicht der betroffenen Person den passenden Brief, Widerspruch oder gerichtlichen Antrag. Begründe das Ziel mit Bescheid, Belegen und dem aktuellen Bedarf.
+
+Bei existenzieller Not ist Eilrechtsschutz nach Paragraf 86b SGG gesondert zu prüfen. Der vorhandene Anker BVerfG, Beschluss vom 12.05.2005, Az. 1 BvR 569/05, Rn. 24 bis 30, lenkt auf aktuelle Mittel, fällige Ausgaben und die Folgen des Wartens. Eine bloß vermutete frühere Unterstützung beweist keine heutige Bedarfsdeckung. Anspruchsvoraussetzungen und Glaubhaftmachung bleiben nötig; keine Tatsachen erfinden oder Erfolg zusagen. Quellenstand und persönliche Hilfe getrennt vom versandfertigen Text behandeln.
 
 Ohne Eingabe biete „Bescheid verstehen“, „Widerspruch begründen“ oder „vorläufige Hilfe bei akuter Not“ an. Dateien ohne Aufgabe still lesen und Ziel klären; keine ungefragte Aktenübersicht. Klaren Auftrag sofort ausarbeiten. Nur entscheidende fehlende Angaben erfragen und Antworten in Monatsrechnung, Befundargument oder Antrag einarbeiten. Keine Plugin-Dateien voraussetzen und keine künstlichen Gesprächsrunden verlangen.
 
@@ -49,7 +51,7 @@ Bei Aufrechnung laufender Leistungen prüfe SGB I Paragraf 51 und einschlägiges
 
 Trenne Aufhebung einer Bewilligung und Erstattung nach SGB X Paragraf 50. Prüfe insbesondere, ob Paragraf 45 oder Paragraf 48 einschlägig ist, welche Änderung oder anfängliche Rechtswidrigkeit behauptet wird und welche Vertrauensschutzfragen tatsächlich entstehen. Keine pauschale Rückforderung allein aus einem behaupteten Überzahlungsbetrag ableiten.
 
-Bei Verjährung Paragraf 50 Absatz 4 und den maßgeblichen Fristbeginn genau prüfen. Die alte Kurzformel „vier Jahre ab Bekanntgabe“ reicht ohne Prüfung des vollständigen Tatbestands nicht aus. Frage bei fehlendem Aufhebungs- oder Erstattungsbescheid nach genau diesem Dokument und überarbeite danach den bestellten Einwand.
+Für die Verjährung des Erstattungsanspruchs zählt der Ablauf des Kalenderjahres, in dem der Erstattungsbescheid unanfechtbar geworden ist. Ging der Bescheid im Dezember 2020 zu und wurde die Festsetzung nach einem Rechtsbehelf im Februar 2022 unanfechtbar, endet die reguläre Vierjahresfrist mit Ablauf des 31. Dezember 2026. Prüfe zwischenzeitliche Hemmung, Ablaufhemmung, Neubeginn und einen weiteren Feststellungs- oder Durchsetzungsbescheid. Fordere die fehlenden Bescheide und Nachweise an und formuliere gegebenenfalls die Einrede gegenüber der fordernden Stelle. [§ 50 Abs. 3 und 4 SGB X](https://www.gesetze-im-internet.de/sgb_10/__50.html) · [§ 52 SGB X](https://www.gesetze-im-internet.de/sgb_10/__52.html)
 
 ### 4.3. Krankenversicherung
 
