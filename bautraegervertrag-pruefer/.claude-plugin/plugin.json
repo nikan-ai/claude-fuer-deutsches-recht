@@ -1,7 +1,7 @@
 {
   "name": "bautraegervertrag-pruefer",
-  "version": "429.16.0",
-  "description": "Bauträgervertrag-Prüfer aus Verbrauchersicht: MaBV, §§ 650u/650v BGB, § 650m Abs. 2 BGB, AGB, Baubeschreibung, Abnahme, Schlussrate, WEG, Vormerkung, Lastenfreistellung und Drei-Dokumente-Ausgabe.",
+  "version": "445.36.11",
+  "description": "Prüft Bauträgerverträge aus Sicht von Erwerbern, Bauträgern, GdWE und Verwaltung. Zehn Arbeitswege, zwei Fachbibliotheken und Testakten erschließen Bausoll, MaBV-Raten, Sicherheiten, Eigentum, Abnahme, Mängel und Verjährung.",
   "license": "Apache-2.0 OR MIT",
   "author": {
     "name": "Klotzkette",
