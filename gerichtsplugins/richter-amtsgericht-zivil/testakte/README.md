@@ -2,6 +2,10 @@
 
 Aus Richtersicht. Experimentelles Plugin im Ordner gerichtsplugins/. Sämtliche Personen, Anschriften, Kontonummern und Aktenzeichen sind frei erfunden; jede Ähnlichkeit mit echten Fällen ist Zufall.
 
+<!-- BEGIN Aktenarbeit -->
+[Arbeitsvermerk und Korrespondenz zu diesem Fall](https://github.com/Klotzkette/claude-fuer-deutsches-recht/blob/main/docs/downloads/aktenarbeit/faelle-g-k.md#fall-gericht-richter-amtsgericht-zivil)
+<!-- END Aktenarbeit -->
+
 ## Kurzbeschreibung
 
 Zivilrechtliche Schadensersatzklage nach einem Verkehrsunfall im Kreisverkehr. Klägerin Hildegard Sauer verlangt vom Beklagten Konrad Welp 3.500 Euro für Reparaturkosten und Auslagenpauschale. Streitig sind Unfallhergang und Verschuldensanteil; die Klägerin stützt sich auf die polizeiliche Unfallaufnahme, der Beklagte behauptet überhoehte Geschwindigkeit der Klägerin. Streitwert 3.500 Euro, sachliche Zuständigkeit des Amtsgerichts nach Paragraf 23 Nummer 1 GVG (bis 10.000 Euro). Verfahrensstand bei Aktenübernahme: Klage zugestellt, Klageerwiderung liegt vor, Termin steht aus.
@@ -37,7 +41,7 @@ Diese Akte zeigt didaktisch die kleine zivilrechtliche Relation mit Beweisstatio
 
 - Verfahrensrecht: Paragraf 23 Nummer 1 GVG, Paragrafen 12, 13 ZPO, Paragrafen 138, 139, 286, 287, 313 ZPO, Paragrafen 91, 92, 708 Nummer 11 ZPO.
 - Materielles Recht: Paragrafen 7, 17, 18 StVG, Paragraf 823 BGB, Paragraf 249 BGB.
-- Orientierungs-Aktenzeichen: BGH, Urteil vom 01.10.2019 - VI ZR 164/18 (Überzeugungsbildung nach Paragraf 286 ZPO); BGH, Urteil vom 24.07.2018 - VI ZR 599/16 (keine überspannten Substantiierungsanforderungen). Siehe [pflichtanker.md](pflichtanker.md).
+- Orientierungs-Aktenzeichen: BGH, Urteil vom 01.10.2019 - VI ZR 164/18 (Überzeugungsbildung nach Paragraf 286 ZPO); BGH, Beschluss vom 24.07.2018 - VI ZR 599/16 (geänderten Parteivortrag nicht allein wegen eines Widerspruchs ausblenden). Siehe [pflichtanker.md](pflichtanker.md).
 
 ## Hinweis zur Live-Verifikation
 
