@@ -125,38 +125,15 @@ Verfügbarkeit, Dateizugriff, Quellenzugänge und der Export von DOCX, PDF oder 
 | **Skills (SKILL.md)** | 3179 im Quellbestand |
 | **Testakten** | 634 zentral / 711 gesamt |
 | **Fachanwaltsprofile** | 24 |
-| **Plugin-Version / Arbeitsstand** | `v445.35.3` als Basisversion des [Marketplace-Manifests](./.claude-plugin/marketplace.json). Die [Fachübersicht](./references/rechtsgebiete-uebersicht.md) nennt die jeweilige Version jedes Plugins. |
-
-<details>
-<summary>Sammelarchive und Prüfsummen vom 9. Oktober 2026</summary>
+| **Plugin-Version / Arbeitsstand** | `v500.0.0` als Basisversion des [Marketplace-Manifests](./.claude-plugin/marketplace.json). Die [Fachübersicht](./references/rechtsgebiete-uebersicht.md) nennt die jeweilige Version jedes Plugins. |
 
 ### Sammel-Downloads
 
-Das Sammelrelease `v445.35.3` vom 9. Oktober 2026 umfasst 297 Plugins. Im [Download-Index](./ASSET_INDEX.md) findest du das Paket für ein bestimmtes Plugin oder eine einzelne Akte. [Release-Zuordnung und Prüfsummen](./docs/release-routing.md)
-
-| Paket | Inhalt |
-| --- | --- |
-| [Plugin-Sammel-ZIP](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/v445.35.3/alle-plugins-megazip.zip) | Einzelne installierbare ZIPs des Sammelstands. Das Archiv zuerst entpacken und daraus das gewünschte Plugin auswählen. |
-| [Skill-Sammel-ZIP](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/v445.35.3/alle-skills-markdown.zip) | Skilltexte, Markdown-Referenzen und Plugin-READMEs. Eigenständige Werkstatt- und Mini-Prompts stehen in ihren Verzeichnissen als Einzeldateien. |
-| [Marketplace-Manifest des Sammelstands](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/v445.35.3/marketplace.json) | Paketdefinition und relative Plugin-Pfade des Sammelstands. |
-| [SHA-256-Prüfsummen](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/v445.35.3/checksums-sha256.txt) | Prüfsummen der veröffentlichten Dateien. |
-
-> Diese Testakte wurde mit KI generiert und ist ein Experiment. Benutzung auf eigene Verantwortung und eigene Gefahr.
->
-> This test case file was generated with AI and is an experiment. Use at your own responsibility and risk.
-
-| Paket | Inhalt |
-| --- | --- |
-| [Zentrale Akten in Originalformaten](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/v445.35.3/alle-testakten.zip) | Originalformat-ZIPs des Sammelstands. |
-| [Zentrale Akten als Einzel-PDFs](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/v445.35.3/alle-testakten-einzelpdfs.zip) | Einzel-PDF-ZIPs der zentralen Akten des Sammelstands. |
-| [Pluginlokale Akten in Originalformaten](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/v445.35.3/alle-pluginlokalen-testakten.zip) · [als Einzel-PDFs](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/v445.35.3/alle-pluginlokalen-testakten-einzelpdfs.zip) | Ergänzende Akten aus den Plugin-Ordnern des Sammelstands. |
-| [Komplettpaket des Sammelstands](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/v445.35.3/alles-komplettpaket.zip) | Plugin-ZIPs, Skill-Markdown, Testakten, Marketplace-Manifest und Übersichten. |
-
-</details>
+Das [Plattformrelease v500.00.0](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/tag/v500.00.0) bezeichnet den gemeinsamen Stand des Marktplatzes. Für ein einzelnes Plugin oder eine Übungsakte führt der [Download-Index](./ASSET_INDEX.md) zum passenden Paket. Wie du eine Datei anhand der SHA-256-Prüfsumme ihres Releases prüfst, erklärt die [Anleitung zu den Downloads](./docs/release-routing.md).
 
 ## Berufsrecht, Datenschutz und technischer Einsatz
 
-Die Sammlung ist ein technisches Experiment für fachlich kontrollierte Arbeitsabläufe. Prüfe Rechtsstand, Tatsachen, Fristen, Berechnungen und Quellen anhand der Originale, bevor du ein Ergebnis verwendest. Die rechtliche und technische Freigabe für echtes Mandatsmaterial liegt beim jeweiligen Nutzer. Dazu gehören insbesondere die anwaltliche Verschwiegenheit, der Dienstleisterzugang, die Auftragsverarbeitung, internationale Datenübermittlungen sowie die im konkreten Einsatz einschlägigen Anforderungen der KI-Verordnung. Für die Nutzung gilt ein Haftungsausschluss, soweit gesetzlich zulässig. Zwingende gesetzliche Haftung bleibt unberührt.
+Die Sammlung ist ein technisches Experiment für fachlich kontrollierte Arbeitsabläufe und bietet keine Rechtsberatung. Prüfe Rechtsstand, Tatsachen, Fristen, Berechnungen und Quellen anhand der Originale, bevor du ein Ergebnis verwendest. Die rechtliche und technische Freigabe für echtes Mandatsmaterial liegt beim jeweiligen Nutzer. Dazu gehören insbesondere die anwaltliche Verschwiegenheit, der Dienstleisterzugang, die Auftragsverarbeitung, internationale Datenübermittlungen sowie die im konkreten Einsatz einschlägigen Anforderungen der KI-Verordnung. Für die Nutzung gilt ein Haftungsausschluss, soweit gesetzlich zulässig. Zwingende gesetzliche Haftung bleibt unberührt.
 
 ### Kontrollliste vor echtem Mandatsmaterial
 
@@ -209,20 +186,18 @@ Plugins, focused skills and standalone prompts for working with German law. Use 
 - **Start with a prompt** if you want to work directly in a chat. Choose a [workshop prompt](./docs/werkstatt-und-schnellstart-coverage.md#werkstatt-prompts) for a detailed workflow or a [quick-start prompt](./docs/werkstatt-und-schnellstart-coverage.md#schnellstart-prompts) for a short entry point.
 - **Practise with a case file.** Open the [case index](./testakten/README.md) and choose one format. Use the combined PDF for reading, the individual-PDF ZIP to select documents, or the original-format ZIP for spreadsheets, emails and editable files. Where available, start with the `Grundakte` folder for the intake documents.
 
-The [download index](./ASSET_INDEX.md) identifies the release for each package. The aggregate archives cover the fixed collection dated 9 October 2026. File handling, source access and document export depend on your tools and workspace. Use fictitious material to test your setup and verify every substantive output before relying on it. The material is experimental and does not replace legal advice.
+The [download index](./ASSET_INDEX.md) identifies the release for each package. The [platform release and downloads section](#sammel-downloads) links to the marketplace snapshot on GitHub. File handling, source access and document export depend on your tools and workspace. Use fictitious material to test your setup and verify every substantive output before relying on it. The material is experimental and does not replace legal advice.
 
 <a id="was-ist-drin"></a>
 
 ## Plugin-Katalog von A bis Z
 
-Der Katalog enthält alle installierbaren Plugins des Haupt-Marketplaces. Öffne einen Buchstaben und wähle ein Paket. Jede Plugin-Seite erklärt den Einsatz und führt zu Skills, Prompts und Downloads. In der [Fachübersicht](./references/rechtsgebiete-uebersicht.md) stehen zu jedem Paket auch Version und Skillzahl.
+Der Katalog enthält alle installierbaren Plugins des Haupt-Marketplaces. Alle Plugin-Namen und Beschreibungen sind direkt auf der Seite sichtbar. Mit Strg+F oder ⌘F kannst du den Katalog durchsuchen. Jede Plugin-Seite erklärt den Einsatz und führt zu Skills, Prompts und Downloads. In der [Fachübersicht](./references/rechtsgebiete-uebersicht.md) stehen zu jedem Paket auch Version und Skillzahl.
 
 <!-- BEGIN PLUGIN-KATALOG (auto-generated) -->
 Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [Z](#z)
 
-<a id="a"></a>
-<details>
-<summary>A</summary>
+### A
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -244,11 +219,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`aufsichtsrat-ag-se-praxis`](./aufsichtsrat-ag-se-praxis) | Praxisplugin für Aufsichtsräte in AG und SE: Überwachung, Informationsrechte, Vorstand bestellen/abberufen, Vergütung, Ausschüsse, Protokoll, Business Judgment, Haftungsvermeidung, Börse, SE und Mitbestimmung. |
 | [`aussenwirtschaft-zoll-sanktionen`](./aussenwirtschaft-zoll-sanktionen) | Freistehendes Plugin für Außenwirtschaft, Sanktionen, Zoll, Exportkontrolle, BAFA, TARIC, CBAM, Verbrauchsteuer, AWV, AML/KYC und Ermittlungen. |
 
-</details>
-
-<a id="b"></a>
-<details>
-<summary>B</summary>
+### B
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -292,11 +263,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`bundesnetzagentur-verfahren`](./bundesnetzagentur-verfahren) | Großes Regulierungs-Plugin für anwaltliche Arbeit mit der Bundesnetzagentur in Energie, Telekommunikation, Post, Eisenbahn und Digital Services. |
 | [`bundeswehrrecht-wehrrecht`](./bundeswehrrecht-wehrrecht) | Super-Plugin für Soldatenrecht, Wehrbeschwerde, Disziplinarrecht, Wehrpflicht, Reservisten, Versorgung und Bundeswehrverwaltung. |
 
-</details>
-
-<a id="c"></a>
-<details>
-<summary>C</summary>
+### C
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -306,11 +273,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`corporate-contract-law`](./corporate-contract-law) | Corporate Contract Law - Wirtschaftsverträge: zwanzig Skills für deutsche B2B-Vertragsgestaltung vom Geschäftsauftrag über den vollständigen Vertrag und die Verhandlung bis zum unterschriftsreifen Entwurf. |
 | [`corporate-kanzlei`](./corporate-kanzlei) | Corporate-Kanzlei-Plugin: Deal-Kommandocenter, Datenraum, Due Diligence, SPA/APA, Umwandlung, StaRUG, Insolvenzplan, W&I, Signing/Closing, PMI. |
 
-</details>
-
-<a id="d"></a>
-<details>
-<summary>D</summary>
+### D
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -325,11 +288,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`dsa-dma-digitalregulierung`](./dsa-dma-digitalregulierung) | Digitalregulierung der EU: DSA (VO 2022/2065) und DMA (VO 2022/1925) plus Data Act DGA AI Act NIS-2 DORA CRA eIDAS 2.0 DDG P2B-VO und Paragraf 19a GWB. Gatekeeper-Schwellen VLOP-Einordnung Risikobewertung Art. 34 Forschungsdatenzugang Art. 40 Account-Sperre Art. 20-23 Zustellung Art. 13 DSA Klagewege. |
 | [`due-diligence`](./due-diligence) | Due Diligence für Käufer, Investoren und Verkäufer: Unternehmen, Beteiligungen, Personal, Bilanz, Verträge und Kreditportfolios belegt prüfen und Befunde in Kaufpreis, Vertragsregelungen und Vollzugsbedingungen übersetzen. |
 
-</details>
-
-<a id="e"></a>
-<details>
-<summary>E</summary>
+### E
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -346,11 +305,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`europaeisches-prozessrecht`](./europaeisches-prozessrecht) | Europäisches Prozessrecht vor EuGH und EuG: Klagearten, Vorlage, e-Curia, Fristen, Rechtsschutz, Rechtsmittel, Intervention, Beweis, Kosten und Strategie. |
 | [`europarecht-kompass`](./europarecht-kompass) | Freistehendes Europarecht-Plugin gegen deutsche Denkfehler: Vorrang, unmittelbare Wirkung, Richtlinien, Verordnungen, Charta, Grundfreiheiten, Beihilfen, Vorlageverfahren und EU-Drafting. |
 
-</details>
-
-<a id="f"></a>
-<details>
-<summary>F</summary>
+### F
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -359,7 +314,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`fachanwalt-bank-kapitalmarktrecht`](./fachanwalt-bank-kapitalmarktrecht) | Plugin Fachanwalt für Bank- und Kapitalmarktrecht. KWG ZAG WpHG WpIG MiFID-II MAR MiCAR Verbraucherkredit Bürgschaft Aval Bankgarantie Vermögensanlage Beratungshaftung. Schnittstellen Plugin gesellschaftsrecht regulatorisches-recht. |
 | [`fachanwalt-bau-architektenrecht`](./fachanwalt-bau-architektenrecht) | Plugin Fachanwalt für Bau- und Architektenrecht. BGB Werkvertrag VOB-A VOB-B VOB-C HOAI Bauordnungsrecht. Bauvertrag Mängelhaftung Abnahme Vergaberecht. Schnittstellen Plugin fachanwalt-vergaberecht kanzlei-allgemein. |
 | [`fachanwalt-erbrecht`](./fachanwalt-erbrecht) | Plugin Fachanwalt für Erbrecht. BGB Erbrecht Paragrafen 1922 ff. Pflichtteil Testament Erbschein Erbauseinandersetzung Erbschaftsteuer EU-ErbVO. Schnittstellen Plugin steuerrecht-anwalt-und-berater kanzlei-allgemein. |
-| [`fachanwalt-familienrecht`](./fachanwalt-familienrecht) | Plugin Fachanwalt für Familienrecht. Orientierung Normen Mandate Fristen Literatur. Familiengericht FamFG Scheidung Sorge Umgang Unterhalt Zugewinn Ehevertrag eingetragene Lebenspartnerschaft. Ergänzend zum Plugin kanzlei-allgemein. |
+| [`fachanwalt-familienrecht`](./fachanwalt-familienrecht) | Bearbeiten Sie ein familienrechtliches Mandat von der ersten E-Mail bis zur Berechnung, zum Antrag oder zur Vertragsklausel. Für die Arbeit mit einer Gruppe stehen zwölf gestufte Fälle zur Verfügung. Jeder Fallprompt beginnt mit einem kurzen Sachverhalt. Er enthält einen Auftrag für den leeren Chat und den direkten GitHub-Download für die anschließende Arbeit mit Belegen. [Kursführer](fachanwalt-familienrecht/KURS.md) · [Plugin für die Kursakten](docs/downloads/familienrecht/fachanwalt-familienrecht.zip) · [Kurs-Werkstatt](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=fachanwalt-familienrecht/fachanwalt-familienrecht-werkstatt.md) |
 | [`fachanwalt-gewerblicher-rechtsschutz`](./fachanwalt-gewerblicher-rechtsschutz) | Plugin Fachanwalt für gewerblichen Rechtsschutz nach FAO Paragraf 14k. MarkenG. DesignG. UWG. PatG GebrMG. UrhG-Bezüge. Markenanmeldung DPMA EUIPO. UWG-Abmahnung Paragrafen 8 ff. UWG. Designverletzung. Einstweilige Verfügung Verletzungsklage Lizenzanaloger Schadensersatz. |
 | [`fachanwalt-handels-gesellschaftsrecht`](./fachanwalt-handels-gesellschaftsrecht) | Plugin Fachanwalt für Handels- und Gesellschaftsrecht nach FAO Paragraf 14i. HGB. AktG. GmbHG. PartGG. UmwG. Geschäftsführerhaftung Paragrafen 43 GmbHG 93 AktG. Gesellschafterstreit Beschlussanfechtung. Handelsvertreterausgleich Paragraf 89b HGB. MoPeG GbR seit 2024. Schnittstellen kanzlei-allgemein. |
 | [`fachanwalt-insolvenz-sanierungsrecht`](./fachanwalt-insolvenz-sanierungsrecht) | Insolvenz- und Sanierungsmandate führen. Insolvenzgründe und Antragspflichten belegen, Gläubigeranträge vorbereiten, Verfahrenswege und Sanierungsinstrumente prüfen und den passenden Entwurf erstellen. |
@@ -387,11 +342,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`fortbestehensprognose`](./fortbestehensprognose) | Fortbestehensprognose Paragraf 19 Abs. 2 InsO als Geschäftsführer-Selbstdokumentation. Bilanzstatus Annahmen Plausibilisierung Zwölf-Monats-Liquidität. Sanierungsbausteine Patronatserklärung Comfortletter Rangrücktritt Stundung Forderungsverzicht. IDW S 11 StaRUG. Eskalation bei negativer Prognose. |
 | [`franchiserecht-praxis`](./franchiserecht-praxis) | Wirtschaftsrechtliches Plugin für Franchise-Systeme: vorvertragliche Aufklärung, Handbuch, Gebühren, Gebietsschutz, Kartellrecht, Kündigung, Expansion, Streit und Insolvenz. |
 
-</details>
-
-<a id="g"></a>
-<details>
-<summary>G</summary>
+### G
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -414,11 +365,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`grundstuecksrecherche`](./grundstuecksrecherche) | Lokale App für Grundstücksrecherche in deutschen Städten: amtliche Quellen entdecken, NRW-Flurstücke verifiziert auswählen oder manuell erfassen und vier Auskunftsentwürfe als DOCX und ZIP vorbereiten. Kein automatischer Versand. |
 | [`gvb-reinigungsvergabe`](./gvb-reinigungsvergabe) | Reinigungsvergaben im Berliner Nahverkehr: zehn aufeinander abgestimmte Skills für Bedarf, Leistungsverzeichnis, Vertrag, Bekanntmachung, Angebote, Rügen, Wertung, Zuschlag und Nachprüfung. |
 
-</details>
-
-<a id="h"></a>
-<details>
-<summary>H</summary>
+### H
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -432,11 +379,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`hoai-leistungsphasen-praxis`](./hoai-leistungsphasen-praxis) | Großplugin für HOAI-Leistungsphasen 1 bis 9: Grundlagenermittlung, Vorplanung, Entwurf, Genehmigung, Ausführungsplanung, Vergabe, Bauüberwachung, Objektbetreuung, Honorar, Vertrag, Haftung, Nachträge und Bauprojektsteuerung. |
 | [`hochschulrecht-laender`](./hochschulrecht-laender) | Hochschulrecht der Länder: Hochschulgesetze, Satzungen, Gremien, Zulassung, Exmatrikulation, Berufung, Drittmittel, Promotion und Aufsicht. |
 
-</details>
-
-<a id="i"></a>
-<details>
-<summary>I</summary>
+### I
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -453,11 +396,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`internal-investigations-praxis`](./internal-investigations-praxis) | Internal-Investigations-Praxisplugin für Kanzleien und Unternehmen: Untersuchungsauftrag, Scope, Interviews, Arbeitsrecht, Datenschutz, Privilege-Risiko, StPO-Beschlagnahme, HinSchG, Dokumentation und Verteidigung. |
 | [`internationales-handelsrecht-lex-mercatoria`](./internationales-handelsrecht-lex-mercatoria) | Mega-Plugin für internationales Handelsrecht, CISG, Incoterms, UNIDROIT Principles, Lex Mercatoria, Schiedsverfahren, Trade Finance und Lieferkettenverträge. |
 
-</details>
-
-<a id="j"></a>
-<details>
-<summary>J</summary>
+### J
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -469,11 +408,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`juristische-sprache-deutsch-als-zweitsprache`](./juristische-sprache-deutsch-als-zweitsprache) | Plugin für Menschen im deutschen Recht mit anderer Herkunftssprache: einfache Erklärungen, Juristendeutsch, Bescheide, Schriftsätze, Grammatik, Fristen und Verfahrenslogik. |
 | [`jveg-kostenpruefer`](./jveg-kostenpruefer) | Freistehender JVEG-Kostenprüfer für Zeugenentschädigung, Vorschuss, Fahrtkosten, Übernachtung, Verdienstausfall, Sachverständigen- und Dolmetscherkosten, Fristen, Festsetzung, Beschwerde und belegfeste Rechenprotokolle. |
 
-</details>
-
-<a id="k"></a>
-<details>
-<summary>K</summary>
+### K
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -502,11 +437,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`kriegsdienstverweigerung-wehrdienst`](./kriegsdienstverweigerung-wehrdienst) | Praxisplugin für Kriegsdienstverweigerung und Wehrdienst aus Gewissensgründen: Art. 4 Abs. 3 GG, KDVG n. F. 2026, Antrag über BAPersBw, BAFzA-Entscheidung, Gewissensbegründung, Soldaten, Reservisten, Rechtsschutz und saubere Abgrenzung zur Totalverweigerung. |
 | [`krisenfrueherkennung-starug`](./krisenfrueherkennung-starug) | Krisenfrüherkennung nach Paragraf 1 StaRUG, Warnpflicht bei Jahresabschlusserstellung nach Paragraf 102 StaRUG, 24-Monats-Prognose nach Paragraf 18 InsO, Haftung, integrierte Planung, Restrukturierungsplan und Stabilisierungsanordnung. |
 
-</details>
-
-<a id="l"></a>
-<details>
-<summary>L</summary>
+### L
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -517,11 +448,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`lobbyregister-bundestag`](./lobbyregister-bundestag) | Neun Skills für das Lobbyregister des Bundestages. Sie begleiten die Prüfung von Registrierungspflicht und Ausnahmen, Registereintrag und Finanzdaten, Regelungsvorhaben und Stellungnahmen sowie Fristen, Verhaltenskodex und Meldung von Verstößen nach dem LobbyRG. |
 | [`luftrecht-flughafenrecht`](./luftrecht-flughafenrecht) | Luftrecht-Plugin für LuftVG, LuftSiG, LBA, Flughäfen, Airlines, Slots, Flugzeugpfandrechte, Beschlagnahme, Insolvenz, Drohnen und Aviation-Compliance. |
 
-</details>
-
-<a id="m"></a>
-<details>
-<summary>M</summary>
+### M
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -535,11 +462,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`mietrecht`](./mietrecht) | Mietrecht für Mieter und Vermieter mit ausschließlich amtlichen Mietspiegel-Quellen pro Bundesland und für Top- und Universitätsstädte. Datenerhebung Mieterhöhungs-Widerspruch Mietsenkungsverlangen Nebenkostenprüfung und Erstellung Mieteranfragen Klageentwurf zum Amtsgericht. |
 | [`mittelstand-corporate-ma`](./mittelstand-corporate-ma) | Freistehendes Mittelstandsmandat-Corporate/M&A-Plugin: Deal-Kommandocenter, Aktenanlage, Datenraum, Legal DD, Tabellenreview, Liquiditätsvorschau, SPA/APA, W&I, Public M&A, Umwandlung, StaRUG/Insolvenzplan, CP-Kalender, E-Rechnung/GoBD, PMI. |
 
-</details>
-
-<a id="n"></a>
-<details>
-<summary>N</summary>
+### N
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -551,22 +474,14 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`normenkontrollrat-nkr`](./normenkontrollrat-nkr) | Plugin für den Nationalen Normenkontrollrat (NKR): Prüfung von Referentenentwürfen Formulierungshilfen und Gesetzentwürfen auf Erfüllungsaufwand Erforderlichkeit Verhältnismäßigkeit One-in-one-out Digitalcheck Mittelstandsfreundlichkeit und Praktikabilität im Vollzug. |
 | [`notariat-alltag`](./notariat-alltag) | Notariatswerkstatt für Mitarbeiter: Kundenordner, Bauträgerkauf, Grundschuld, Beglaubigung, GmbH-Gründung, Kapitalerhöhung, Geschäftsführerwechsel und Anteilsgeschäfte bis zur Vorlage an den Notar. |
 
-</details>
-
-<a id="o"></a>
-<details>
-<summary>O</summary>
+### O
 
 | Plugin | Beschreibung |
 | --- | --- |
 | [`oeffentliches-wirtschaftsrecht`](./oeffentliches-wirtschaftsrecht) | Öffentliches-Wirtschaftsrecht-Plugin für Scheinprivatisierung, ÖPP, Projektfinanzierung, kommunale Unternehmen, Beihilfen, Vergabe und Regulierung. |
 | [`ordnungswidrigkeitenrecht`](./ordnungswidrigkeitenrecht) | Allgemeines OWiG-Plugin für Bußgeldverfahren: Anhörung, Bescheid, Einspruch, Behörde, Akteneinsicht, Gericht, Verjährung, Einziehung und Nebenfolgen. |
 
-</details>
-
-<a id="p"></a>
-<details>
-<summary>P</summary>
+### P
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -582,11 +497,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`prozessrecht`](./prozessrecht) | Prozessrechtliche Skills für Mandate, Fristen, Mahnbescheid, Eilverfahren, Vollstreckung und Schriftsätze. |
 | [`pruefungsrecht-hochschule`](./pruefungsrecht-hochschule) | Hochschulprüfungsrecht: Prüfungsordnung, Bewertungsspielraum, Akteneinsicht, Krankheit, Nachteilsausgleich, Täuschung, KI, Drittversuch und Eilrechtsschutz. |
 
-</details>
-
-<a id="r"></a>
-<details>
-<summary>R</summary>
+### R
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -612,11 +523,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`roemisch-katholisches-kirchenrecht`](./roemisch-katholisches-kirchenrecht) | Großes, lehramts- und papsttreues Arbeitsplugin zum Recht der römisch-katholischen Kirche: CIC, Katechismus, Sakramente, Ehe, Kirchenaustritt, Verfahren, Disziplin, Pfarrei, Diözese, Kurie und mehrsprachige Kommunikation. |
 | [`roemisches-recht`](./roemisches-recht) | Mega-Plugin zum römischen Recht: Zwölftafelgesetz, Institutionensystem, Sachenrecht, Obligationen, Aktionenrecht, Erbrecht, Juristenrecht, Justinian, byzantinisches Recht und Rezeption. |
 
-</details>
-
-<a id="s"></a>
-<details>
-<summary>S</summary>
+### S
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -649,11 +556,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`strassenverkehrsrecht-stvo`](./strassenverkehrsrecht-stvo) | StVO-/Straßenverkehrsrecht-Plugin für Verkehrsregeln, Zeichen, Anordnungen, Ausnahmegenehmigungen, Fahrerlaubnis, Bußgeld-Schnittstellen und Behördenpraxis. |
 | [`subsumtions-pruefer`](./subsumtions-pruefer) | Interaktiver Subsumtions-Workflow für deutsches Recht und Europarecht: Tatbestandsmerkmale zerlegen, Vier-Schritt-Schema anwenden, Rechtsfolgen und Einreden prüfen. Keine Rechtsberatung. |
 
-</details>
-
-<a id="t"></a>
-<details>
-<summary>T</summary>
+### T
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -662,11 +565,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`tierschutzrecht`](./tierschutzrecht) | Tierschutzrecht-Plugin für TierSchG, BGB Paragraf 90a, Haltung, Zucht, Transport, Tierversuche, Behördenverfahren, Strafrecht, Bußgeld und zivilrechtliche Tierfälle. |
 | [`transparenzregister-assistent`](./transparenzregister-assistent) | Transparenzregister: Kontrollketten ermitteln, Meldungen und Berichtigungen vorbereiten, Einsicht und Unstimmigkeiten bearbeiten sowie optional freigegebene Portalhandlungen begleiten. Zehn Fachskills und ein Hauptproblem-Skill mit drei Akten. |
 
-</details>
-
-<a id="u"></a>
-<details>
-<summary>U</summary>
+### U
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -681,11 +580,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`us-copyright-registrierung-verlag`](./us-copyright-registrierung-verlag) | US Copyright Act für deutsche Verlage und Rechteinhaber: Title 17, Registrierung, Rechte, Fair Use, DMCA, Musik, AI, Litigation und Deals. |
 | [`us-sanktionspruefer`](./us-sanktionspruefer) | US-Sanktionen für Unternehmen und Kanzleien: OFAC-Treffer, Eigentum, US-Bezug, Terrorismusregime, Geschäfte, Lizenzen, Meldungen und EU-Rechtskonflikte. Ein Hauptskill und neun Fachskills führen zum belegten Vermerk, Antrag oder Schreiben. |
 
-</details>
-
-<a id="v"></a>
-<details>
-<summary>V</summary>
+### V
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -710,11 +605,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`vertragserstellung`](./vertragserstellung) | Kompakte Vertragswerkstatt für einzelne Geschäfte zwischen Unternehmen. Zehn Skills erstellen Verträge, Klauseln und Nachträge bis zur abgestimmten Endfassung. |
 | [`vertragsrecht`](./vertragsrecht) | Vertragsrecht – Lieferanten- und Vertriebsverträge, AGB Paragrafen 305 ff. BGB, NDA, SaaS-/MSA-Review, Renewal-Tracking, Eskalations-Routing, Business-Zusammenfassungen. |
 
-</details>
-
-<a id="w"></a>
-<details>
-<summary>W</summary>
+### W
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -725,11 +616,7 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`wirtschaftsanwalt`](./wirtschaftsanwalt) | Laufende Unternehmensberatung im Mittelstand: zehn ausführende Skills verbinden Vertrags-, Personal-, Gesellschafts-, Daten- und Liquiditätsfragen mit konkreten Geschäftsentscheidungen und fertigen Dokumenten. |
 | [`word-legal-ai-plugin-and-skill-for-german-lawyers`](./word-legal-ai-plugin-and-skill-for-german-lawyers) | Word Legal AI for German Lawyers: Kaltstart, Kanzleistil, makrofreies Word-Finish, Verträge, Schriftsätze, Memos, Redlines, Klauselbibliothek, Defensive Drafting, Term Sheet, DE-EN Bilingual, US/UK Legal Writing und englische Verträge nach deutschem Recht. |
 
-</details>
-
-<a id="z"></a>
-<details>
-<summary>Z</summary>
+### Z
 
 | Plugin | Beschreibung |
 | --- | --- |
@@ -738,7 +625,5 @@ Alphabetisch: [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · 
 | [`zugewinnausgleich`](./zugewinnausgleich) | Zugewinnausgleich bei Trennung und Scheidung: zehn Skills für die belegte Berechnung des Zugewinns, Erbschaft, Immobilien, Unternehmen, Auskunft und Vergleich bis zum beauftragten Ergebnis. |
 | [`zwangsverwaltung-zvg`](./zwangsverwaltung-zvg) | Freistehendes ZVG-Plugin für Zwangsverwaltung und Versteigerung: Beschlagnahme, Besitz, Mieten, Treuhandkonto, Berichte, Verteilung, ZVG-Portal-Recherche, Bieterangebote und Versteigerungsteilnahme. |
 | [`zwangsvollstreckung`](./zwangsvollstreckung) | Plugin Zwangsvollstreckung Paragrafen 704 ff. ZPO: Mahn-/Vollstreckungsbescheid, PfÜB Bank/Arbeit, Paragraf 802l Kontensuche, Vermögensauskunft, Räumung, Paragraf 800 ZPO Notar, Paragraf 201 InsO, ZVG, EU-Kontenpfändung VO 655/2014, Paragraf 765a Härtefall, Schuldnerschutz. |
-
-</details>
 
 <!-- END PLUGIN-KATALOG (auto-generated) -->
