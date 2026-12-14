@@ -1,6 +1,6 @@
 ---
 name: prozessuale-kniffe-und-rechtsprechungsanker
-description: "Wenn es um Prozessuale Kniffe und Rechtsprechungsanker in BVerfG Vorprüfung Verfassungsbeschwerden geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten."
+description: "Vertieft eine bestimmte prozessuale Streitfrage zur Verfassungsbeschwerde und ordnet amtlich überprüfbare Entscheidungen dem konkreten Prüfpunkt zu."
 ---
 # Prozessuale Kniffe und Rechtsprechungsanker
 

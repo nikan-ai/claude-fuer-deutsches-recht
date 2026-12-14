@@ -1,126 +1,123 @@
-# patentrecht
+# Patentrecht für Patentanmelder und Patentpraxis
 
 <!-- BEGIN direkt-loslegen (autogen) -->
 ## Was ist das hier?
 
-Großes Patentrechts-Plugin für Erfindungsaufnahme, Patentanmeldung, Anspruchsentwurf, Recherche, Neuheit, erfinderische Tätigkeit, FTO, Abmahnung, Claim Chart, Vorbenutzungsrecht, Lizenz, Erfinderbenennung, Einspruch, Nichtigkeit, Register und Fristen.
+Für Patentanmelder, Patentabteilungen und ihre Vertretung. Prüfen Sie einen vorhandenen Anspruchssatz oder entwickeln Sie aus der Erfindungsmeldung eine DE- oder EP-Patentanmeldung.
 
-Dieses Plugin gehört zum Marketplace mit 234 Plugins für deutsches Recht. Es bündelt die zugehörigen Skills, Prüfraster, Vorlagen und Arbeitsroutinen in einem installierbaren Plugin-ZIP. Die zwei Markdown-Prompts sind vollwertige Ein-Datei-Starts für den Fall, dass kein Plugin-Setup genutzt werden soll: Werkstatt für den ausführlichen Arbeitsmodus, Schnellstart für den kompakten Einstieg.
+Beginnen Sie mit dem [Hauptskill](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/juristischer-argumentationskern/SKILL.md) oder erproben Sie das Erfindergespräch an einer [von drei Werkstattakten](Patentanmelder/README.md).
 
-Schneller Weg: Für eine erste Ergebnisrichtung den Schnellstart laden, für einen tragfähigen Arbeitsmodus die Werkstatt. Beide Prompts sollen mit einem konkreten Arbeitsprodukt beginnen, nur eng nachfragen und nicht in einer Materialinventur hängen bleiben.
+Zur Installation laden Sie das Einzel-ZIP herunter. Ohne Installation genügt zum Einstieg einer der beiden eigenständigen Markdown-Prompts: Schnellstart für den Kernvorgang, Werkstatt für die ausführliche Bearbeitung. Die Prompts ersetzen nicht sämtliche Spezialskills und Hilfsdateien des Plugins.
+
+## Welche Datei wofür? / Which file should I use?
+
+| Bestandteil | Deutsch | English | Wo? / Where? |
+| --- | --- | --- | --- |
+| Plugin-ZIP | Installiert das vollständige Plugin mit Skills, Referenzen und Hilfsdateien. | Installs the complete plugin with its skills, references and supporting files. | [`patentrecht.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/qualitaetsrunde-v445.36.14/patentrecht.zip) |
+| Skills | Arbeitsabläufe für einzelne Aufgaben. Wähle bei einem klaren Auftrag den passenden Skill ausdrücklich; die automatische Auswahl ist nicht garantiert. Einzeldownloads enthalten nur die jeweilige Markdown-Datei. | Focused task workflows. Select a known skill explicitly; automatic selection is not guaranteed. An individual download contains only that Markdown file. | [Skill-Liste öffnen / Open skill list](../skills-index/patentrecht.md) |
+| Werkstatt-Prompt | Ausführliche eigenständige Markdown-Datei für komplexe oder mehrstufige Vorgänge. Sie ist kein Skill und nicht im Plugin-ZIP enthalten. | Detailed standalone Markdown file for complex or multi-step matters. It is not a skill and is not included in the plugin ZIP. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/patentrecht-werkstatt.md) |
+| Schnellstart / Mini-Prompt | Kompakte eigenständige Markdown-Datei für einen schnellen ersten Arbeitsstand. Sie ist kein Skill und nicht im Plugin-ZIP enthalten. | Compact standalone Markdown file for a fast first work product. It is not a skill and is not included in the plugin ZIP. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/patentrecht-schnellstart.md) |
+| Testakten | Drei Anmeldeakten liegen im Plugin. Die beiden zentralen Akten sind separat verfügbar. | Three drafting cases are included. The two central case files are separate downloads. | [Anmeldeakten](Patentanmelder/README.md) · [Zentrale Akten](#zugeordnete-testakten) |
+
+Links mit „MD herunterladen / Download MD“ starten einen Dateidownload. Navigationslinks zu README- und Übersichtsseiten bleiben dagegen als GitHub-Seiten geöffnet.
+
+Links labelled “MD herunterladen / Download MD” start a file download. Navigation links to README and index pages remain normal GitHub pages.
+
+Alle zehn Skills sind im Plugin enthalten. Der Hauptskill begleitet die Anspruchsprüfung und den Anmeldeentwurf vom Erfindergespräch bis zur überarbeiteten Fassung.
+
+All ten skills are included. The main workflow handles claim review and patent drafting from the inventor interview through revision.
+
+Direktnavigation: [30-Sekunden-Start](#in-30-sekunden-starten) · [Startseite](../README.md) · [Plugin-Katalog](../README.md#was-ist-drin) · [Skill-Gesamtübersicht](../SKILLS.md) · [Skills dieses Plugins](../skills-index/patentrecht.md) · [Plugin-Dateien](.) · [Download-Index](../ASSET_INDEX.md) · [Installation](../INSTALLATION_EINFACH.md) · [Testakten](../testakten/README.md)
+
+## In 30 Sekunden starten
+
+Öffnen Sie den [Hauptskill für den Patentanmelder](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/juristischer-argumentationskern/SKILL.md) und die Grundakte einer [Werkstattakte](Patentanmelder/README.md). Ohne Installation können Sie denselben Auftrag mit dem Werkstatt- oder Mini-Prompt aus der Downloadtabelle bearbeiten.
+
+> Ich vertrete den Anmelder. Prüfe unseren Anspruch 1 am tatsächlichen Liefergegenstand. Stelle mir die technische Frage, deren Antwort für den Wortlaut entscheidend ist. Überarbeite anschließend denselben Anspruchssatz und zeige, was die Änderung für den Schutzumfang bedeutet.
 
 ## Downloads
 
 | Was | Format | Direkt-Download |
 | --- | --- | --- |
-| Plugin als Komplett-ZIP (Hauptweg) | ZIP | [`patentrecht.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/latest/download/patentrecht.zip) |
-| Großer Prompt (Werkstatt) | Markdown | <a href="https://raw.githubusercontent.com/Klotzkette/claude-fuer-deutsches-recht/main/patentrecht/patentrecht-werkstatt.md" download><code>patentrecht-werkstatt.md</code></a> |
-| Kleiner Prompt (Schnellstart) | Markdown | <a href="https://raw.githubusercontent.com/Klotzkette/claude-fuer-deutsches-recht/main/patentrecht/patentrecht-schnellstart.md" download><code>patentrecht-schnellstart.md</code></a> |
-| Testakte(n) als ZIP | ZIP | Schnellverschluss S-14: Sensorhalter, Gebrauchsmusterabzweigung und Messeoffenbarung: [Gesamt-PDF](../testakten/gebrauchsmusterrecht-schnellverschluss-sensorhalter/gesamt-pdf/gebrauchsmusterrecht-schnellverschluss-sensorhalter_gesamt.pdf), [`testakte-gebrauchsmusterrecht-schnellverschluss-sensorhalter.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/latest/download/testakte-gebrauchsmusterrecht-schnellverschluss-sensorhalter.zip), [`testakte-gebrauchsmusterrecht-schnellverschluss-sensorhalter-einzelpdfs.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/latest/download/testakte-gebrauchsmusterrecht-schnellverschluss-sensorhalter-einzelpdfs.zip); Patentrecht — Erfindungsakten Ravenstein & Moll: [Gesamt-PDF](../testakten/patentrecht-erfindungsakten-ravenstein-moll/gesamt-pdf/patentrecht-erfindungsakten-ravenstein-moll_gesamt.pdf), [`testakte-patentrecht-erfindungsakten-ravenstein-moll.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/latest/download/testakte-patentrecht-erfindungsakten-ravenstein-moll.zip), [`testakte-patentrecht-erfindungsakten-ravenstein-moll-einzelpdfs.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/latest/download/testakte-patentrecht-erfindungsakten-ravenstein-moll-einzelpdfs.zip) |
+| Plugin als Komplett-ZIP (Hauptweg) | ZIP | [`patentrecht.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/qualitaetsrunde-v445.36.14/patentrecht.zip) |
+| Kompakter Prompt (Schnellstart) | Markdown | [`patentrecht-schnellstart.md`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/patentrecht-schnellstart.md) |
+| Großer Prompt (Werkstatt) | Markdown | [`patentrecht-werkstatt.md`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/patentrecht-werkstatt.md) |
+| Zugeordnete Testakten | PDF / ZIP | [Drei Anmeldeakten im Plugin](Patentanmelder/README.md) · [2 zugeordnete Akten](#zugeordnete-testakten) mit Gesamt-PDF, Originaldateien und Einzel-PDFs |
 
-> Marketplace-Hinweis: Dieses Plugin gehört zum Marketplace mit 234 Plugins. Wer alle Plugins auf einmal will, nimmt `alle-plugins-megazip.zip`. Wer nur einzelne Werkstatt- oder Schnellstart-Prompts will, nimmt die Markdown-Downloads.
+> Das Sammelpaket [`alle-plugins-megazip.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/latest/download/alle-plugins-megazip.zip) enthält die Plugins der ausgewiesenen Ausgabe. Die Einzelpakete finden Sie im [Download-Index](../ASSET_INDEX.md). Werkstatt und Schnellstart stehen als Markdown bereit.
+
+## Zugeordnete Testakten
+
+Jede Akte ist getrennt als lesbares Gesamt-PDF, ZIP mit Originaldateien und ZIP mit einzelnen PDFs erreichbar.
+
+> Diese Testakte wurde mit KI generiert und ist ein Experiment. Benutzung auf eigene Verantwortung und eigene Gefahr.
+>
+> This test case file was generated with AI and is an experiment. Use at your own responsibility and risk.
+
+| Akte | Gesamt-PDF | Originaldateien | Einzel-PDFs |
+| --- | --- | --- | --- |
+| [Schnellverschluss S-14: Sensorhalter, Gebrauchsmusterabzweigung und Messeoffenbarung](../testakten/gebrauchsmusterrecht-schnellverschluss-sensorhalter/README.md) | [Gesamt-PDF](../testakten/gebrauchsmusterrecht-schnellverschluss-sensorhalter/gesamt-pdf/gebrauchsmusterrecht-schnellverschluss-sensorhalter_gesamt.pdf) | [`testakte-gebrauchsmusterrecht-schnellverschluss-sensorhalter.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-gebrauchsmusterrecht-schnellverschluss-sensorhalter.zip) | [`testakte-gebrauchsmusterrecht-schnellverschluss-sensorhalter-einzelpdfs.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-gebrauchsmusterrecht-schnellverschluss-sensorhalter-einzelpdfs.zip) |
+| [Patentrecht: fünf Mandatsakten der Kanzlei Ravenstein & Moll](../testakten/patentrecht-erfindungsakten-ravenstein-moll/README.md) | [Gesamt-PDF](../testakten/patentrecht-erfindungsakten-ravenstein-moll/gesamt-pdf/patentrecht-erfindungsakten-ravenstein-moll_gesamt.pdf) | [`testakte-patentrecht-erfindungsakten-ravenstein-moll.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-sammlung-v1.0.0/testakte-patentrecht-erfindungsakten-ravenstein-moll.zip) | [`testakte-patentrecht-erfindungsakten-ravenstein-moll-einzelpdfs.zip`](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-patentrecht-erfindungsakten-ravenstein-moll-einzelpdfs.zip) |
+
+[Alle Testakten und Fachzuordnungen](../testakten/README.md)
 <!-- END direkt-loslegen (autogen) -->
 
-Wenn du das hier öffnest, willst du deinen Fall strukturieren, die einschlägigen Normen prüfen und ein verwertbares Arbeitsprodukt erhalten.
-> Großes Arbeitsplugin für Patentanwältinnen, Rechtsanwälte, Patentabteilungen und technische Gründerteams. Es führt vom rohen Erfindungsgedanken über Anspruchsentwurf, Recherche, Anmeldung, Prüfung, Freedom-to-Operate, Abmahnung, Lizenzvertrag, Einspruch und Nichtigkeit bis zur belastbaren Mandantenkommunikation.
+## Vom Erfindergespräch zum einreichungsfähigen Entwurf
 
-## Wofür dieses Plugin gedacht ist
-
-Das Plugin ist nicht nur eine Recherchehilfe. Es ist der Mandatsarbeitsplatz für Patentrecht:
-
-- **Erfindung aufnehmen:** technische Lehre, Problem, Lösung, Ausführungsformen, Offenbarungsrisiken und fehlende Zeichnungen sauber einsammeln.
-- **Anmeldung vorbereiten:** Anspruch 1, Unteransprüche, Beschreibung, Bezugszeichenliste, Figurenlogik, Alternativausführungen und Rückfragen strukturieren.
-- **Patentfähigkeit prüfen:** Neuheit und erfinderische Tätigkeit nach PatG und EPÜ mit Merkmalsgliederung, nächstliegendem Stand der Technik und Aufgaben-Lösungs-Ansatz.
-- **Recherche steuern:** gezielte Übergabe an das Spezialplugin [`patentrecherche`](../patentrecherche) für Espacenet, DPMAregister, DEPATISnet, EPO Register, WIPO PATENTSCOPE und weitere Datenbanken.
-- **Verletzung und FTO prüfen:** Schutzbereich, wortsinngemäße Verwirklichung, Äquivalenz, Registerstand, Territory, Rechtsbestand und Design-around.
-- **Abmahnung verteidigen:** Fristen, Unterlassung, Auskunft, Rückruf, Schadensersatz, negative Feststellung, Schutzschrift, Vergleichsfenster.
-- **Verträge prüfen:** Patentlizenz, Exclusivity, Territory, Field of Use, Sublicensing, Improvements, Know-how, Royalties, Audit, Termination und DE/EN-Klauselrisiken.
-- **Bestand angreifen oder verteidigen:** EPA-Einspruch, deutsche Nichtigkeitsklage, Beschränkung, Hilfsanträge, Fristen und Beweismittel.
-
-## Arbeitsstil
-
-Der Einstiegsskill fragt nicht lehrbuchartig alles ab, sondern sortiert den Fall sofort nach Dringlichkeit, Materiallage und Ziel. Bei Dokumentenupload ohne Begleittext erkennt er Fristen, Aktenart und Primärpfad. Danach schlägt er die passenden Spezialskills vor oder arbeitet direkt weiter.
-
-## Quellen- und Zitierhygiene
-
-- Normen und Behördeninformationen werden bevorzugt aus offiziellen Quellen geprüft: Patentgesetz auf Gesetze-im-Internet, DPMA-Informationen, DPMAregister/DEPATISnet, EPO/EPA Legal Texts, EPO Register, Espacenet, WIPO PATENTSCOPE und amtliche Gerichtsquellen.
-- Rechtsprechung wird nur ausgegeben, wenn Gericht, Entscheidungsdatum, Aktenzeichen und eine frei zugängliche oder amtliche Fundstelle verifiziert sind.
-- Keine BeckRS-/juris-/Paywall-Fundstellen erfinden oder als eigene Quelle verwenden.
-- Wenn eine Bewertung von aktueller Amts- oder Registerlage abhängt, muss live nachgesehen werden.
-
-## Verhältnis zu anderen Plugins
-
-- [`patentrecherche`](../patentrecherche): tiefe Datenbankrecherche, CPC/IPC, Patentfamilien, Registerstand, Recherchebericht.
-- [`gewerblicher-rechtsschutz`](../gewerblicher-rechtsschutz) und [`fachanwalt-gewerblicher-rechtsschutz`](../fachanwalt-gewerblicher-rechtsschutz): Marken, Designs, UWG, Verletzungsprozess und IP-Kollisionslagen.
-- [`zitierweise-deutsches-recht`](../zitierweise-deutsches-recht): saubere Nachweise und Rechtsprechungszitate.
-- [`word-legal-ai-plugin-and-skill-for-german-lawyers`](../word-legal-ai-plugin-and-skill-for-german-lawyers): Schriftsatz-, Gutachten-, Vertrags- und Mandantenbriefstil.
-
-## Kern-Workflow
-
-1. **Material erfassen:** Upload, Fristen, Beteiligte, Schutzrechte, Produkt/Verfahren, Technikfeld, Zielterritorien.
-2. **Primärfrage festlegen:** Anmeldung, Recherche, FTO, Verletzung, Lizenz, Prüfungsbescheid, Einspruch/Nichtigkeit.
-3. **Technische Lehre zerlegen:** Merkmale, Varianten, Wirkungen, Problem, Lösung, Zeichnungen, Bezugszeichen.
-4. **Rechts- und Registerlage sichern:** Anmeldetag, Priorität, Veröffentlichung, Erteilung, Einspruch, Jahresgebühren, Validierungen, Rechtsstand.
-5. **Spezialskill starten:** passende Skills aus diesem Plugin und bei Recherchebedarf aus `patentrecherche`.
-6. **Output bauen:** Claim Draft, Merkmalsgliederung, Rechercheauftrag, Claim Chart, Risikomemo, Antwortentwurf, Lizenz-Redline oder Fristenplan.
-7. **Red Team:** offene Tatsachen, technische Unschärfen, Fristen, Quellen, Gegenargumente, Mandantenrückfragen.
-
-## Kernskills und neue internationale Module
-
-Die folgende Tabelle nennt die ursprünglichen Kernskills. Die vollständige, automatisch generierte Liste steht direkt darunter und enthält jetzt auch UPC, PCT, USA, Kanada, Japan, Schweiz, UK, Türkei, Israel sowie Patentprozess/Eilrechtsschutz/Revocation.
-
-| Skill | Funktion |
+| Was liegt auf dem Tisch? | Was die Werkstatt liefert |
 | --- | --- |
-| `patentrecht-allgemein` | Einstieg, Triage und Workflow-Routing für jedes Patentrechtsmandat |
-| `patentrecht-kaltstart-interview` | kurzes Mandatsprofil und wiederverwendbare Fallarchitektur |
-| `erfindungsmeldung-aufnahme-und-rueckfragen` | rohe Erfindung, Offenbarung, technische Lehre und Rückfragen erfassen |
-| `patentanmeldung-anspruchsentwurf` | Anspruch 1, Unteransprüche und Varianten vorbereiten |
-| `beschreibung-und-zeichnungen-pruefen` | Beschreibung, Figuren, Bezugszeichen und Offenbarungsstütze prüfen |
-| `neuheit-und-erfinderische-taetigkeit` | Merkmalsanalyse, Einzeldokumentprüfung, Aufgaben-Lösungs-Ansatz |
-| `stand-der-technik-recherche-workflow` | Rechercheauftrag und Übergabe an `patentrecherche` |
-| `gebrauchsmuster-oder-patent-route` | Patent, Gebrauchsmuster, EP/PCT, Geheimhaltung oder defensive Veröffentlichung abwägen |
-| `pruefungsbescheid-dpma-epa-erwiderung` | Beanstandungen zerlegen und Erwiderung vorbereiten |
-| `freedom-to-operate-und-schutzbereich` | FTO, Schutzbereich, Rechtsstand und Design-around |
-| `abmahnung-patentverletzung-verteidigung` | Abmahnung, Fristen, Unterlassung, Schutzschrift, Vergleich |
-| `patentverletzung-claim-chart` | claim chart für Verletzung oder Nichtverletzung |
-| `vorbenutzungsrecht-paragraph-12-patg` | Vorbenutzungsrecht, Beweisführung und Risikostrategie |
-| `patentlizenzvertrag-review` | Lizenzvertragsprüfung, Red Flags und Verhandlungspositionen |
-| `patentlizenzvertrag-de-en-drafting` | zweisprachige Lizenzklauseln und Term-Sheet-Umsetzung |
-| `erfinderbenennung-und-arbeitnehmererfindung` | Erfinderstatus, Arbeitnehmererfindung und Vergütungsschnittstellen |
-| `einspruch-epa-und-nichtigkeit-bpatg` | EPA-Einspruch und Nichtigkeitsklage strategisch vorbereiten |
-| `rechtsstand-register-und-fristen` | Register, Fristen, Jahresgebühren, Validierung, Einspruchs- und Klagefenster |
-| `patentportfolio-und-technikstrategie` | Portfolio, Schutzzaun, Wettbewerbsmonitoring und Produktroadmap |
-| `patentrecht-redteam-qualitygate` | Qualitätskontrolle für alle patentrechtlichen Outputs |
+| Erste Skizze, Prototyp oder Erfindungsmeldung | Ein Gespräch über Liefergegenstand, beteiligte Akteure und die technisch entscheidende Lücke. Aus den Antworten entstehen ein Anspruchssatz, eine Beschreibung mit Figurenbezug und eine technische Zusammenfassung für den gewählten Anmeldeweg. |
+| Ein eigener oder fremder Anspruchsentwurf | Eine Prüfung am genauen Wortlaut. Für jedes strittige Merkmal werden Offenbarungsstelle, Beleg am Produkt und Stand der Technik zugeordnet. Sie erhalten eine begründete Neufassung mit engerer Rückfallposition. |
+| Eine nachgereichte Zeichnung oder ein Prüfungsbescheid | Einen Vergleich mit der ursprünglichen Fassung, eine Prüfung des jeweiligen Zeitrangs und eine überarbeitete Fassung samt Erwiderung, soweit die Änderungen gestützt sind. |
 
-## Internationaler und prozessualer Ausbau
+Eine Beispielfrage aus der Werkstatt lautet „Verkauft die Wettbewerberin das Gerät bereits mit diesem Bauteil, oder montiert es erst der Kunde?“ Die Antwort kann darüber entscheiden, ob ein Anspruch die verkaufte Baugruppe erfasst oder erst den beim Kunden zusammengesetzten Aufbau. Als Nachweis eignen sich je nach Fall eine Stückliste zum Lieferdatum, eine Schnittzeichnung oder ein reproduzierbarer Funktionstest.
 
-Neu hinzugekommen sind Skills für internationale Patentstrategie und Patentstreitigkeiten: UPC-Verletzung und Revocation, UPC-Eilverfahren, EPO-Einspruch/Beschwerde, PCT-Nationalphasen, US/UK/Kanada/Japan/Schweiz/Türkei/Israel, globale Rechtsbestandsangriffe, Schutzschrift/Protective Letter, Besichtigung, Auskunft/Rechnungslegung, Claim Construction DE/EN, Patentvergleich/Cross-License, Expertenarbeit und Prozessbudget.
+### Mit einer Testakte beginnen
 
-Jeder dieser Skills arbeitet mit derselben Grundregel: Registerstand und lokale Verfahrensfragen live prüfen; ausländisches Recht als Arbeitsstruktur und Counsel-Briefing behandeln, nicht als scheinbar endgültige lokale Rechtsauskunft.
+Öffnen Sie zunächst nur die **Grundakte**. Lassen Sie die technische Streitfrage und eine erste Einschätzung festhalten. Geben Sie anschließend die **Nachreichungen** hinzu. Vergleichen Sie den geänderten Anspruch und seine Begründung erst am Ende mit der getrennten **Auswertung**.
 
-## Pflicht-Disclaimer im Output
+| Testakte | Frage für das erste Gespräch |
+| --- | --- |
+| [Möbel-Schnappfuß](Patentanmelder/01-moebel-schnappfuss/README.md) | Wie wird der Fuß tatsächlich verriegelt und was davon verkauft der Zulieferer einzeln? |
+| [Gewächshausbeschattung](Patentanmelder/02-gewaechshaus-beschattung/README.md) | Welche Entscheidung fällt am Antrieb, welche außerhalb, und was lässt sich bei unterbrochener Verbindung beobachten? |
+| [Prüfstand für Mehrweg-Fruchtkisten](Patentanmelder/03-fruchtkisten-pruefstand/README.md) | Welche Merkmalskombination trägt die frühere Anmeldung und welchen Zeitrang hat die spätere Ausführung? |
 
-Jedes externe Ergebnis enthält knapp: KI-gestützte Vorprüfung; keine amtliche Recherche; Register- und Rechtsstand sind live zu verifizieren; technische Bewertung setzt vollständige Unterlagen voraus.
+Die [Aktenübersicht](Patentanmelder/README.md) führt zu den Originalen, den Einzel-PDFs und den Gesamt-PDFs. Die Mandatsakten der Kanzlei Ravenstein & Moll und die Akte S-14 zum Gebrauchsmuster finden Sie in der [zentralen Aktenauswahl](#zugeordnete-testakten).
+
+## Weitere Patentmandate
+
+Der Hauptskill bearbeitet auch Verletzung und Schutzbereich, Freedom to Operate, Lizenz und FRAND, Einspruch, Nichtigkeit sowie Prüfungsbescheide. Die Fachbibliothek enthält unter anderem Vertiefungen zu Erfinderbenennung, Arbeitnehmererfindungen und internationalen Verfahren. Recherche und Registerstand lassen sich im eigenen Recherche-Plugin vertiefen. [Fachbibliothek](FACHMODULE.md) · [Patentrecherche](../patentrecherche/README.md)
+
+Ein Gutachten nennt die geprüfte Anspruchsfassung, den Gebiets- und Zeitbezug sowie die tragenden Aktenstellen. Maßgebliche Normen, Entscheidungen und Registerstände werden an amtlichen Quellen geprüft. Die Akten unterscheiden dokumentierte Befunde, Angaben der Beteiligten und offene Fragen. Die Entscheidung über eine Einreichung treffen Anmelder und Vertretung.
 
 ## Lizenz
 
-Apache-2.0 OR MIT. Siehe Repository-Stammverzeichnis.
+Apache-2.0 OR MIT. Es gelten die Lizenztexte des Repositorys.
+
+<!-- BEGIN FACHMODULE-NAVIGATION -->
+
+Das Plugin bietet **10 auswählbare Skills**. Die **61 vollständigen Fachmodule** und ihre Hilfsdateien stehen in der [Fachbibliothek](FACHMODULE.md). Wählen Sie den Arbeitsweg nach dem gewünschten Ergebnis; er führt zu den passenden Vertiefungen.
+
+<!-- END FACHMODULE-NAVIGATION -->
 
 <!-- BEGIN SKILLS-LOGIC (auto-generated) -->
 
 ## Orientierung nach Arbeitslogik
 
-Diese Navigation ordnet die Skills nach typischen Arbeitsschritten. Die alphabetische Komplettliste bleibt darunter erhalten.
+Diese Navigation ordnet die Skills nach typischen Arbeitsschritten. Ein Klick auf einen Skill lädt seine Markdown-Datei; die alphabetische Komplettliste bleibt darunter erhalten.
+
+English: Skills are grouped by typical work phase. Clicking a skill downloads its Markdown file; the complete alphabetical list remains below.
 
 | Arbeitsphase | Typische Skills |
 | --- | --- |
-| 1. Einstieg und Fallrouting | `dokumente-intake`, `einstieg-routing`, `kaltstart-interview`, `kaltstart-triage`, `loeschung-widerruf-nichtigkeit-global-route`, `workflow-kaltstart-und-routing` |
-| 2. Unterlagen, Sachverhalt und Quellen | `anspruchsentwurf-dokumentenmatrix-und-lueckenliste`, `erfindungsaufnahme-tatbestand-beweis-und-belege`, `patentprozess-auskunft-patentportfolio`, `patentprozess-besichtigung-beweissicherung` |
-| 3. Prüfung, Anspruch und Subsumtion | `internationaler-patentrechts-und-laendercheck`, `patentanmeldung-anspruchsentwurf`, `pruefungsbescheid-dpma-epa-erwiderung`, `register-patentanmeldung-anspruchsentwurf` |
-| 4. Gestaltung, Strategie und Verhandlung | `patentlizenzvertrag-drafting-review`, `patentlizenzvertrag-review`, `patentportfolio-und-technikstrategie`, `patr2-zwangslizenz-pct-laenderstrategie`, `pct-laenderstrategie-und-nationalphasen`, `rechtsabteilung-upc-eilverfahren-und-deutsche-parallelstrategie` |
-| 5. Verfahren, Behörde und Gericht | `beschreibung-zeichnungen-einspruch-epa-epo`, `einspruch-epa-und-nichtigkeit-bpatg`, `epo-epue-einspruch-beschwerde-beschraenkung`, `patentanmeldung-fristen-form-und-zustaendigkeit`, `patentprozess-einstweilige-verfuegung`, `patr2-anmeldeverfahren-bauleiter`, `patr2-patentverletzungsklage-spezial`, `schweiz-patentrecht-bundespatentgericht`, `stand-technik-patr2-anmeldeverfahren`, `upc-widerruf-und-widerklage-revocation` |
-| 7. Kontrolle, Qualität und Gegenprüfung | `redteam-qualitygate` |
-| 8. Spezialmodule und Schnittstellen | `abmahnung-patentverletzung-verteidigung`, `erfinderbenennung-arbeitnehmererfindung`, `erfindungsmeldung-aufnahme-und-rueckfragen`, `freedom-to-operate-und-schutzbereich`, `gebrauchsmuster-patent-patentrechts`, `israel-patentrecht-ilpo-opposition-revocation`, `japan-jpo-kanada-cipo-loeschung-widerruf`, `kanada-patentrecht-cipo-federal-court`, `neuheit-erfinderische-patentprozess`, `patentprozess-claim-construction-de-en`, `patentprozess-experten-und-sachverstaendige`, `patentprozess-kostensicherheit-und-budget`, `patentprozess-negative-schutzschrift`, `patentprozess-schutzschrift-und-caveat`, `patentrechts-tuerkei-turkpatent-uk-patents`, `patentsettlement-und-cross-license-litigation`, `patentverletzung-claim-patr2`, `patr2-arbeitnehmererfindung-leitfaden`, ... plus 11 weitere |
+| 1. Auftrag und bewährte Fachwerkzeuge | [`einstieg-routing`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/einstieg-routing/SKILL.md), [`juristischer-argumentationskern`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/juristischer-argumentationskern/SKILL.md), [`workflow-kaltstart-und-routing`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/workflow-kaltstart-und-routing/SKILL.md) |
+| 2. Technische Lehre | [`technische-lehre-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/technische-lehre-bearbeiten/SKILL.md) |
+| 3. Rechtsbestand | [`rechtsbestand-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/rechtsbestand-bearbeiten/SKILL.md) |
+| 4. Schutzbereich und FTO | [`schutzbereich-und-fto-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/schutzbereich-und-fto-bearbeiten/SKILL.md) |
+| 5. Verfahren | [`verfahren-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/verfahren-bearbeiten/SKILL.md) |
+| 6. Arbeitsprodukt | [`arbeitsprodukt-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/arbeitsprodukt-bearbeiten/SKILL.md) |
+| 7. Unterlagen und Quellen auswerten | [`unterlagen-und-quellen-auswerten-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten/SKILL.md) |
+| 8. Arbeitsprodukt ausarbeiten und kontrollieren | [`arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten/SKILL.md) |
 
 <!-- END SKILLS-LOGIC (auto-generated) -->
 
@@ -128,69 +125,21 @@ Diese Navigation ordnet die Skills nach typischen Arbeitsschritten. Die alphabet
 
 ## Alle Skills im Überblick
 
-Automatisch generierte Komplett-Liste aller 60 Skills in diesem Plugin. Beschreibungen stammen aus dem `description`-Feld der jeweiligen SKILL.md.
+Automatisch generierte Komplett-Liste aller 10 Skills in diesem Plugin. Jeder Skillname und der Downloadlink laden den unveränderten Inhalt der zugehörigen `SKILL.md` als Markdown-Datei. Der eindeutige Dateiname enthält Plugin und Skill; Beschreibungen stammen aus dem jeweiligen `description`-Feld.
 
-| Skill | Beschreibung |
-| --- | --- |
-| `abmahnung-patentverletzung-verteidigung` | Wenn es um Patentabmahnung verteidigen in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `anspruchsentwurf-dokumentenmatrix-und-lueckenliste` | Wenn es um Anspruchsentwurf: Dokumentenmatrix, Lückenliste und Nachforderung in patentrecht geht: ordnet Akteninhalt, Belege, Lücken und Nachforderungen; liefert eine Dokumentenmatrix mit Nachforderungsliste. |
-| `beschreibung-zeichnungen-einspruch-epa-epo` | Wenn es um Beschreibung und Zeichnungen prüfen in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Tatbestands- oder Anspruchsmatrix mit Gegenargumenten. |
-| `dokumente-intake` | Wenn es um Dokumentenintake in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `einspruch-epa-und-nichtigkeit-bpatg` | Wenn es um Einspruch und Nichtigkeit in patentrecht geht: erstellt den passenden Entwurf aus Sachverhalt, Norm, Beweis und Antrag; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `einstieg-routing` | Wenn es um Einstieg und Routing in patentrecht geht: klärt Rolle, Ziel, Frist, Unterlagen und den passenden nächsten Fachskill; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `epo-epue-einspruch-beschwerde-beschraenkung` | Wenn es um EPÜ: Einspruch, Beschwerde und Beschränkung in patentrecht geht: entwickelt Verhandlungsziel, Vergleichskorridor und Eskalationspfad; liefert eine Verhandlungs- oder Eskalationslinie mit Optionen. |
-| `erfinderbenennung-arbeitnehmererfindung` | Wenn es um Erfinderbenennung und Arbeitnehmererfindung in patentrecht geht: ordnet Akteninhalt, Belege, Lücken und Nachforderungen; liefert eine Schnittstellenkarte mit Kollisions-, Zuständigkeits- und Nachweisfragen. |
-| `erfindungsaufnahme-tatbestand-beweis-und-belege` | Wenn es um Erfindungsaufnahme: Tatbestandsmerkmale, Beweisfragen und Beleglage in patentrecht geht: ordnet Akteninhalt, Belege, Lücken und Nachforderungen; liefert eine Beweislast- und Substantiierungsmatrix. |
-| `erfindungsmeldung-aufnahme-und-rueckfragen` | Wenn es um Erfindungsmeldung aufnehmen in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert ein direkt nutzbares Arbeitsprodukt mit Prüfpunkten, Risiken und nächstem Schritt. |
-| `freedom-to-operate-und-schutzbereich` | Wenn es um Freedom-to-Operate und Schutzbereich in patentrecht geht: erstellt den passenden Entwurf aus Sachverhalt, Norm, Beweis und Antrag; liefert einen verwertbaren Entwurf mit Anträgen, Begründung und Anlagenlogik. |
-| `gebrauchsmuster-patent-patentrechts` | Wenn es um Gebrauchsmuster oder Patent in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert ein direkt nutzbares Arbeitsprodukt mit Prüfpunkten, Risiken und nächstem Schritt. |
-| `internationaler-patentrechts-und-laendercheck` | Wenn es um Internationaler Patent- und Ländercheck in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Schnittstellenkarte mit Kollisions-, Zuständigkeits- und Nachweisfragen. |
-| `israel-patentrecht-ilpo-opposition-revocation` | Wenn es um Israel: ILPO, Opposition und Revocation in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert einen Einreichungsplan mit Form-, Portal- und Nachweischeck. |
-| `japan-jpo-kanada-cipo-loeschung-widerruf` | Wenn es um Japan: JPO und IP High Court in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert ein direkt nutzbares Arbeitsprodukt mit Prüfpunkten, Risiken und nächstem Schritt. |
-| `kaltstart-interview` | Wenn es um Patentrecht — Kaltstart-Interview in patentrecht geht: klärt Rolle, Ziel, Frist, Unterlagen und den passenden nächsten Fachskill; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `kaltstart-triage` | Wenn es um Patentrecht — Allgemein in patentrecht geht: klärt Rolle, Ziel, Frist, Unterlagen und den passenden nächsten Fachskill; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `kanada-patentrecht-cipo-federal-court` | Wenn es um Kanada: CIPO, Federal Court und Patentstreit in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Schnittstellenkarte mit Kollisions-, Zuständigkeits- und Nachweisfragen. |
-| `loeschung-widerruf-nichtigkeit-global-route` | Wenn es um Löschung, Widerruf, Nichtigkeit: globale Route in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Schnittstellenkarte mit Kollisions-, Zuständigkeits- und Nachweisfragen. |
-| `neuheit-erfinderische-patentprozess` | Wenn es um Neuheit und erfinderische Tätigkeit in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `patentanmeldung-anspruchsentwurf` | Wenn es um Patentanmeldung — Anspruchsentwurf in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Tatbestands- oder Anspruchsmatrix mit Gegenargumenten. |
-| `patentanmeldung-fristen-form-und-zustaendigkeit` | Wenn es um Patentanmeldung: Fristen, Form, Zuständigkeit und Rechtsweg in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `patentlizenzvertrag-drafting-review` | Wenn es um Patentlizenzvertrag DE/EN in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Schnittstellenkarte mit Kollisions-, Zuständigkeits- und Nachweisfragen. |
-| `patentlizenzvertrag-review` | Wenn es um Patentlizenzvertrag prüfen in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert ein direkt nutzbares Arbeitsprodukt mit Prüfpunkten, Risiken und nächstem Schritt. |
-| `patentportfolio-und-technikstrategie` | Wenn es um Patentportfolio und Technikstrategie in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Verhandlungs- oder Eskalationslinie mit Optionen. |
-| `patentprozess-auskunft-patentportfolio` | Wenn es um Patentprozess: Auskunft, Rechnungslegung, Schadensersatz in patentrecht geht: rechnet Schwellen, Beträge, Varianten und Kontrollannahmen durch; liefert eine Berechnungstabelle mit Schwellen, Annahmen und Kontrollfragen. |
-| `patentprozess-besichtigung-beweissicherung` | Wenn es um Patentprozess: Besichtigung und Beweissicherung in patentrecht geht: ordnet Akteninhalt, Belege, Lücken und Nachforderungen; liefert eine Beweislast- und Substantiierungsmatrix. |
-| `patentprozess-claim-construction-de-en` | Wenn es um Patentprozess: Claim Construction DE/EN in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Schnittstellenkarte mit Kollisions-, Zuständigkeits- und Nachweisfragen. |
-| `patentprozess-einstweilige-verfuegung` | Wenn es um Patentprozess: Einstweilige Verfügung DE/UPC in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Schnittstellenkarte mit Kollisions-, Zuständigkeits- und Nachweisfragen. |
-| `patentprozess-experten-und-sachverstaendige` | Wenn es um Patentprozess: Experten und Sachverständige in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert ein direkt nutzbares Arbeitsprodukt mit Prüfpunkten, Risiken und nächstem Schr... |
-| `patentprozess-kostensicherheit-und-budget` | Wenn es um Patentprozess: Kosten, Sicherheit und Budget in patentrecht geht: entwickelt Verhandlungsziel, Vergleichskorridor und Eskalationspfad; liefert eine Verhandlungs- oder Eskalationslinie mit Optionen. |
-| `patentprozess-negative-schutzschrift` | Wenn es um Patentprozess: Negative Feststellung und Torpedo-Risiken in patentrecht geht: erstellt den passenden Entwurf aus Sachverhalt, Norm, Beweis und Antrag; liefert einen verwertbaren Entwurf mit Anträgen, Begründung und Anlagenlogik. |
-| `patentprozess-schutzschrift-und-caveat` | Wenn es um Patentprozess: Schutzschrift und Protective Letter in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Verhandlungs- oder Eskalationslinie mit Optionen. |
-| `patentrechts-tuerkei-turkpatent-uk-patents` | Wenn es um Patentrechts: Erstprüfung, Rollenklärung und Mandatsziel in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `patentsettlement-und-cross-license-litigation` | Wenn es um Patentvergleich und Cross-License im Streit in patentrecht geht: entwickelt Verhandlungsziel, Vergleichskorridor und Eskalationspfad; liefert eine Verhandlungs- oder Eskalationslinie mit Optionen. |
-| `patentverletzung-claim-patr2` | Wenn es um Claim Chart in patentrecht geht: ordnet Akteninhalt, Belege, Lücken und Nachforderungen; liefert eine Beweislast- und Substantiierungsmatrix. |
-| `patr2-anmeldeverfahren-bauleiter` | Wenn es um PatR2: Anmeldeverfahren in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `patr2-arbeitnehmererfindung-leitfaden` | Wenn es um PatR2: Arbeitnehmererfindung in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `patr2-patentverletzungsklage-spezial` | Wenn es um PatR2: Patentverletzungsklage in patentrecht geht: erstellt den passenden Entwurf aus Sachverhalt, Norm, Beweis und Antrag; liefert einen verwertbaren Entwurf mit Anträgen, Begründung und Anlagenlogik. |
-| `patr2-zwangslizenz-pct-laenderstrategie` | Wenn es um PatR2: Zwangslizenz FRAND in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `pct-laenderstrategie-und-nationalphasen` | Wenn es um PCT und Nationalphasen in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `pruefungsbescheid-dpma-epa-erwiderung` | Wenn es um Prüfungsbescheid DPMA/EPA in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Schnittstellenkarte mit Kollisions-, Zuständigkeits- und Nachweisfragen. |
-| `rechtsabteilung-employee-invention-frand` | Wenn es um Rechtsabteilung: Employee Invention im Konzernprojekt in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Tatbestands- oder Anspruchsmatrix mit Gegenargumenten. |
-| `rechtsabteilung-frand-verteidigung-bei-sep-abmahnung` | Wenn es um Rechtsabteilung: FRAND-Verteidigung bei SEP-Abmahnung in patentrecht geht: ordnet Akteninhalt, Belege, Lücken und Nachforderungen; liefert eine Verhandlungs- oder Eskalationslinie mit Optionen. |
-| `rechtsabteilung-freedom-to-operate-vor-product-launch` | Wenn es um Rechtsabteilung: Freedom-to-Operate vor Product Launch in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert ein direkt nutzbares Arbeitsprodukt mit Prüfpunkten, Risiken und nä... |
-| `rechtsabteilung-proportionalitaet-schweiz` | Wenn es um Rechtsabteilung: Proportionalität der Unterlassung Paragraf 139 PatG in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert ein direkt nutzbares Arbeitsprodukt mit Prüfpunkten,... |
-| `rechtsabteilung-upc-eilverfahren-und-deutsche-parallelstrategie` | Wenn es um Rechtsabteilung: UPC-Eilverfahren und deutsche Parallelstrategie in patentrecht geht: erstellt den passenden Entwurf aus Sachverhalt, Norm, Beweis und Antrag; liefert einen verwertbaren Entwurf mit Anträgen, Begründung und Anl... |
-| `redteam-qualitygate` | Wenn es um Patentrecht Red Team in patentrecht geht: zerlegt Ergebnis, Frist, Zuständigkeit, Beweislast und Gegenposition; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `register-patentanmeldung-anspruchsentwurf` | Wenn es um Rechtsstand, Register und Fristen in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `schweiz-patentrecht-bundespatentgericht` | Wenn es um Schweiz: IGE und Bundespatentgericht in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert ein direkt nutzbares Arbeitsprodukt mit Prüfpunkten, Risiken und nächstem Schritt. |
-| `stand-technik-patr2-anmeldeverfahren` | Wenn es um Stand-der-Technik-Recherche — Workflow in patentrecht geht: prüft Frist, Form, Zuständigkeit, Rechtsweg und Sofortmaßnahmen; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
-| `tuerkei-patentrecht-turkpatent-ip-courts` | Wenn es um Türkei: TURKPATENT und IP-Gerichte in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert einen Einreichungsplan mit Form-, Portal- und Nachweischeck. |
-| `uk-patentrecht-patents-court-ipec-ukipo` | Wenn es um UK: UKIPO, Patents Court und IPEC in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert einen Einreichungsplan mit Form-, Portal- und Nachweischeck. |
-| `upc-einstweilige-massnahmen-verletzung-rechtsbestand` | Wenn es um UPC: Einstweilige Maßnahmen in patentrecht geht: entwickelt Verhandlungsziel, Vergleichskorridor und Eskalationspfad; liefert eine Beweislast- und Substantiierungsmatrix. |
-| `upc-verletzung-und-rechtsbestand` | Wenn es um UPC: Verletzung, Rechtsbestand und Zuständigkeit in patentrecht geht: erstellt den passenden Entwurf aus Sachverhalt, Norm, Beweis und Antrag; liefert einen verwertbaren Entwurf mit Anträgen, Begründung und Anlagenlogik. |
-| `upc-widerruf-und-widerklage-revocation` | Wenn es um UPC: Widerruf und Revocation Counterclaim in patentrecht geht: erstellt den passenden Entwurf aus Sachverhalt, Norm, Beweis und Antrag; liefert einen verwertbaren Entwurf mit Anträgen, Begründung und Anlagenlogik. |
-| `us-patent-litigation-district-court-itc` | Wenn es um US-Patentprozess: District Court und ITC in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Schnittstellenkarte mit Kollisions-, Zuständigkeits- und Nachweisfragen. |
-| `us-patent-us-vorbenutzungsrecht-paragraph` | Wenn es um US-Patentrecht: USPTO und PTAB in patentrecht geht: erstellt den passenden Entwurf aus Sachverhalt, Norm, Beweis und Antrag; liefert einen verwertbaren Entwurf mit Anträgen, Begründung und Anlagenlogik. |
-| `vorbenutzungsrecht-paragraph-12-patg` | Wenn es um Vorbenutzungsrecht Paragraf 12 PatG in patentrecht geht: ordnet Sachverhalt, Norm, Beweislast, Gegenargumente und nächsten Schritt; liefert eine Beweislast- und Substantiierungsmatrix. |
-| `workflow-kaltstart-und-routing` | Wenn es um Kaltstart und Routing in patentrecht geht: klärt Rolle, Ziel, Frist, Unterlagen und den passenden nächsten Fachskill; liefert eine Fristen- und Risikoampel mit Sofortschritten. |
+English: Complete list of all 10 skills in this plugin. Both links in each row download the unchanged `SKILL.md` content as a Markdown file with a unique plugin-and-skill filename.
+
+| Skill | Beschreibung | Markdown-Download |
+| --- | --- | --- |
+| [`arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten/SKILL.md) | Patentrechtliche Fallbearbeitung: Arbeitsprodukt ausarbeiten und kontrollieren: Den verlangten Text oder die Berechnung fertigstellen, Gegenposition, Quellenstatus und offene Punkte prüfen und die nächste Handlung erklären. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/arbeitsprodukt-ausarbeiten-und-kontrollieren-bearbeiten/SKILL.md) |
+| [`arbeitsprodukt-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/arbeitsprodukt-bearbeiten/SKILL.md) | Für Patentrecht: Arbeitsprodukt: Recherchebericht, Anspruchssatz, Bescheidserwiderung, Verletzungsmatrix, FTO-Memo, Lizenz oder FRAND-Schritt erstellen. Vollständige Fachanweisungen und lokale Vorlagen werden gezielt nach dem konkreten A... | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/arbeitsprodukt-bearbeiten/SKILL.md) |
+| [`einstieg-routing`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/einstieg-routing/SKILL.md) | Für Einstieg und Routing: routet Rolle, Frist, Unterlagen und Fachschritt; Ergebnis: Prüfprodukt mit Risiko und nächstem Schritt. Fachgebiet: patentrecht. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/einstieg-routing/SKILL.md) |
+| [`juristischer-argumentationskern`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/juristischer-argumentationskern/SKILL.md) | Patentanmelder: Patentansprüche prüfen und Patentanmeldungen mit Erfindern ausarbeiten. Führt Patentmandate von der technischen Lehre bis zum fertigen Entwurf und bearbeitet auch Rechtsbestand, Verletzung, FTO, Lizenz und Verfahren. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/juristischer-argumentationskern/SKILL.md) |
+| [`rechtsbestand-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/rechtsbestand-bearbeiten/SKILL.md) | Patentrechtliche Fallbearbeitung: Rechtsbestand: Stand der Technik, Neuheit, erfinderische Tätigkeit, Offenbarung, Erweiterung und Priorität in einer Merkmalsmatrix prüfen. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/rechtsbestand-bearbeiten/SKILL.md) |
+| [`schutzbereich-und-fto-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/schutzbereich-und-fto-bearbeiten/SKILL.md) | Patentrechtliche Fallbearbeitung: Schutzbereich und FTO: Anspruch auslegen, Produkt zuordnen, wortsinngemäße und äquivalente Benutzung sowie Drittpatente getrennt bewerten. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/schutzbereich-und-fto-bearbeiten/SKILL.md) |
+| [`technische-lehre-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/technische-lehre-bearbeiten/SKILL.md) | Patentrechtliche Fallbearbeitung: Technische Lehre: Aufgabe, Lösung, Merkmale, Ausführungsbeispiele, Priorität und Erfinderbeitrag belastbar erfassen. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/technische-lehre-bearbeiten/SKILL.md) |
+| [`unterlagen-und-quellen-auswerten-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten/SKILL.md) | Patentrechtliche Fallbearbeitung: Unterlagen und Quellen auswerten: Akte, Belege, Chronologie, Recherche und entscheidende Lücken für den konkreten Fachauftrag nachvollziehbar erschließen. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/unterlagen-und-quellen-auswerten-bearbeiten/SKILL.md) |
+| [`verfahren-bearbeiten`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/verfahren-bearbeiten/SKILL.md) | Patentrechtliche Fallbearbeitung: Verfahren: DPMA- oder EPA-Anmeldung, Prüfungsbescheid, Einspruch, Nichtigkeit, Verletzung und Aussetzung zeitlich koordinieren. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/verfahren-bearbeiten/SKILL.md) |
+| [`workflow-kaltstart-und-routing`](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/workflow-kaltstart-und-routing/SKILL.md) | Für Kaltstart und Routing: routet Rolle, Frist, Unterlagen und Fachschritt; Ergebnis: Prüfprodukt mit Risiko und nächstem Schritt. Fachgebiet: patentrecht. | [MD herunterladen / Download MD](https://klotzkette.github.io/claude-fuer-deutsches-recht/download.html?path=patentrecht/skills/workflow-kaltstart-und-routing/SKILL.md) |
 
 <!-- END SKILLS-OVERVIEW (auto-generated) -->
