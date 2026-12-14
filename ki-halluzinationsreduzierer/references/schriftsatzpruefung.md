@@ -8,7 +8,7 @@ Die [gerichtlichen Maßstäbe](rechtsprechung-ki-schriftsaetze.md) sind mit ihre
 
 ## 2. Verfahrensauftrag zuerst feststellen
 
-Ermitteln Sie anhand der Unterlagen Gericht, Verfahrensart, Instanz, angefochtene Entscheidung, beabsichtigte Prozesshandlung und gegebenenfalls den konkret geltend gemachten Zulassungsgrund. Übernehmen Sie eine vorhandene Fristberechnung mit Herkunft und Prüfstatus; fehlt sie, kennzeichnen Sie die Frist als ungeprüft. Berechnen Sie keine vermeintliche Heilungs- oder Nachbesserungsfrist aus einem allgemeinen Fundstellencheck.
+Ermitteln Sie anhand der Unterlagen Gericht, Verfahrensart, Instanz, angefochtene Entscheidung, beabsichtigte Prozesshandlung und gegebenenfalls den konkret geltend gemachten Zulassungsgrund. Prüfen Sie, ob für die konkrete Prozesshandlung eine gesetzliche oder gerichtliche Einreichungsfrist gilt. Übernehmen Sie eine vorhandene Fristberechnung mit Herkunft und Prüfstatus. Dokumentieren Sie bei einem Schriftsatz ohne Einreichungsfrist die Grundlage dieser Feststellung und prüfen Sie sonstige Verfahrensgrenzen. Bleibt die Fristlage offen, kennzeichnen Sie sie als ungeklärt. Berechnen Sie keine vermeintliche Heilungs- oder Nachbesserungsfrist aus einem allgemeinen Fundstellencheck.
 
 Lesen Sie die angegriffene Entscheidung und die für den Vortrag relevanten Aktenstücke. Fehlen diese, setzen Sie die Quellenprüfung fort, lassen aber den Akten- oder Begründungsabgleich offen. Wenn nur eine bibliographische Kontrolle bestellt wurde, dokumentieren Sie den engeren Umfang und behaupten keine Schriftsatzprüfung. Fordern Sie entscheidende Unterlagen gesammelt an, statt jeden Arbeitsschritt erneut zur Freigabe vorzulegen.
 
@@ -29,7 +29,7 @@ Nennen Sie Fassung, Auftrag und verantwortliche Person, soweit bekannt. Formulie
 
 Beispiel: „Die zwölf erfassten Fundstellenvorkommen sind am Original geprüft. Zwei wörtliche Zitate wurden korrigiert. Ob die Beschwerde die tragende Erwägung auf Seite 8 des angegriffenen Beschlusses angreift, bleibt offen, weil diese Seite fehlt. Die bereinigte Fassung ist deshalb keine bestätigte Beschwerdebegründung. Frau Rechtsanwältin [Name] soll nach Eingang der vollständigen Entscheidung die sachliche Prüfung und die Entscheidung über die Verwendung übernehmen.“ Die Zahl zwölf darf nur verwendet werden, wenn das tatsächliche Register sie trägt.
 
-Einzelne Zitierfehler werden nicht ohne Weiteres zur Unwirksamkeit der gesamten Prozesshandlung hochgestuft. Bei zahlreichen erfundenen Nachweisen, groben Fallverwechslungen oder am Streit vorbeigehenden Textbausteinen ist die Gesamtfassung einschließlich ihrer fachlichen Übernahme neu zu prüfen. Den möglichen prozessualen Schluss begründen Sie mit dem konkreten Verfahrensmaßstab; eine KI-Herkunftsvermutung ersetzt ihn nicht.
+Einzelne Zitierfehler werden nicht ohne Weiteres zur Unwirksamkeit der gesamten Prozesshandlung hochgestuft. Bei zahlreichen erfundenen Nachweisen, groben Fallverwechslungen oder am Streit vorbeigehenden Textbausteinen ist die Gesamtfassung einschließlich ihrer fachlichen Übernahme neu zu prüfen. Den möglichen prozessualen Schluss begründen Sie mit dem konkreten Verfahrensmaßstab; eine KI-Herkunftsvermutung ersetzt ihn nicht. Für die Einordnung vor dem Versand stehen die [Stufenleiter zum Einreichungsrisiko](einreichungsrisiko-stufen.md) und der Skill [Einreichungsrisiko eines KI-gestützten Schriftsatzes bewerten](../skills/einreichungsrisiko-ki-schriftsatz-bewerten/SKILL.md) zur Verfügung.
 
 ## 5. Bereits eingereichte Fassung
 

@@ -328,6 +328,16 @@
       }
     },
     {
+      "name": "beratungshilfe-prozesskostenhilfe",
+      "version": "1.0.1",
+      "description": "Beratungshilfe, Prozess- und Verfahrenskostenhilfe für Rechtsuchende, Kanzleien, Beratungsstellen und Gerichte: Antrag, Bedürftigkeit, Rechtsbehelfe bis zur Anhörungsrüge, Vergütung und Kosten. Siebzehn Skills mit geprüften, frei zugänglichen Quellen.",
+      "author": {
+        "name": "Klotzkette",
+        "email": "39582916+Klotzkette@users.noreply.github.com"
+      },
+      "source": "./beratungshilfe-prozesskostenhilfe"
+    },
+    {
       "name": "bereicherungs-und-anfechtungsrecht-pruefer",
       "source": "./bereicherungs-und-anfechtungsrecht-pruefer",
       "description": "Mechanisches Durchprüfen von Bereicherungsrecht §§ 812 ff. BGB, AnfG und Insolvenzanfechtung §§ 129-147 InsO. Mit KI-Screening von Schuldnerakten, § 135 Gesellschafterdarlehen, Bargeschäft § 142 und Verteidigung des Anfechtungsgegners. Keine Rechtsberatung.",
@@ -1690,7 +1700,7 @@
     {
       "name": "ki-halluzinationsreduzierer",
       "source": "./ki-halluzinationsreduzierer",
-      "description": "Juristische Fundstellen am zugänglichen Originalvolltext prüfen: Existenz, Identität, Fundpunkt, Aussagekraft und Fallübertragbarkeit getrennt belegen. Zehn Fachskills und ein Hauptskill liefern Prüfbericht, offene Befunde und nachvollziehbare Korrekturfassung.",
+      "description": "Juristische Fundstellen am zugänglichen Originalvolltext prüfen: Existenz, Identität, Fundpunkt, Aussagekraft und Fallübertragbarkeit getrennt belegen. Elf Fachskills und ein Hauptskill liefern Prüfbericht, Korrekturfassung und Einreichungsampel.",
       "version": "445.36.9",
       "author": {
         "name": "Klotzkette",
@@ -2372,7 +2382,7 @@
     {
       "name": "richter-bverfg-verfassungsbeschwerden",
       "source": "./gerichtsplugins/richter-bverfg-verfassungsbeschwerden",
-      "version": "445.36.9",
+      "version": "445.36.10",
       "description": "BVerfG Kammer und wissenschaftliche Mitarbeiter: Annahmeprüfung Verfassungsbeschwerde Paragraf 93a BVerfGG Substantiierung Subsidiaritaet Grundrechtsverletzung Rechtswegerschoepfung Voten Kammerbeschluss Nichtannahmebeschluss",
       "author": {
         "name": "Klotzkette",
