@@ -3,6 +3,12 @@
 
 from __future__ import annotations
 
+
+if __name__ == "__main__":
+    from generator_cli import parse_generator_cli
+
+    parse_generator_cli(__doc__)
+
 import json
 from pathlib import Path
 
@@ -79,11 +85,9 @@ Dieser Skill trennt Steuerbescheid, Einspruchsentscheidung, Klagegrund, Mitwirku
 
 Dieser Skill sortiert den verwaltungsgerichtlichen Streitstoff nach Verwaltungsakt, Vorverfahren, Klagegrund, Behördenakte, Ermessen, Amtsermittlung und Tenorfolge. Er benennt, ob ein Hinweis, eine Aktenanforderung, ein Eilbeschluss oder ein Urteil vorbereitet werden muss.
 """
-    if "bverfg" in plugin_name:
-        return f"""{MARKER}
-
-Dieser Skill trennt Beschwerdegegenstand, Beschwerdebefugnis, Rechtswegerschöpfung, Subsidiarität, Grundrechtsrüge, Annahmegrund und Entscheidungsvorschlag. Er markiert Darlegungslücken und hält fest, ob ein Kammervermerk, ein Nichtannahmevotum oder ein Hinweis zur Unzulässigkeit vorbereitet wird.
-"""
+    if plugin_name == "richter-bverfg-verfassungsbeschwerden":
+        # Die BVerfG-Skills führen ihre jeweiligen Prüfabläufe und Aktenbefunde selbst.
+        return ""
     if "handelsregister" in plugin_name:
         return f"""{MARKER}
 
