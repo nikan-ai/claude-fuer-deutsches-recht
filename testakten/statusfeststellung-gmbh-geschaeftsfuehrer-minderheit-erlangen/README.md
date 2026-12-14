@@ -1,30 +1,43 @@
 # Statusfeststellungsakte GmbH-Geschäftsführer Minderheitsbeteiligung Erlangen
 
+Dieser Erlanger Fall folgt Dr. Henrik Vogt vom Statusantrag 2023 über die Satzungsänderung im September 2025 bis zum gerichtlichen Vergleich. Für die Beratung vor einem zweiten Notartermin und die Arbeit an einer offenen Klage gibt es die [Gestaltungsakte Neuralis mit Vertragsentwürfen und Registerunterlagen](../neuralis-medtech-erlangen-gestaltungsakte/README.md). Dort stellen Vogt und die GmbH den Statusantrag im Dezember 2025 und arbeiten mit einer eigenen Verfahrenschronologie.
 
 <!-- BEGIN gesamt-pdf-section (autogen) -->
 ## Akte komplett herunterladen
 
-Dieses Aktenpaket gibt es in mehreren Formaten zum Direkt-Download. Das Gesamt-PDF eignet sich zum Lesen, Ausdrucken und für schnelle Durchsichten. Das Akten-ZIP enthält sämtliche Originaldateien (DOCX-Aktenstücke mit Briefkopf, Tabellen, E-Mails, Fotos, PDFs, XLSX) im Originalordnerlayout für eigene Auswertungen. Das Einzel-PDF-ZIP liefert jede einzelne Unterlage als separate, sauber gerenderte PDF im Originalordnerlayout — praktisch, wenn nur einzelne Aktenstücke gebraucht werden.
+[Testakten-Übersicht](../README.md) · [Repository-Start](../../README.md) · [Plugin-Katalog](../../README.md#was-ist-drin) · [Download-Index](../../ASSET_INDEX.md)
+
+Entpacken Sie das Akten-ZIP und laden Sie für den ersten Arbeitsauftrag nur den Ordner `Grundakte`. Dort stehen die ausgewählten Eingangsunterlagen und Belege. Falls ein Rechtsbehelf vorzubereiten ist, kann der zugrunde liegende Ausgangsbescheid dazugehören. Die weiteren Aktenstücke liegen außerhalb der Grundakte. Die vollständige Lesefassung ist separat abrufbar. Das Einzel-PDF-ZIP dient der Durchsicht der vollständigen Akte.
+
+> Diese Testakte wurde mit KI generiert und ist ein Experiment. Benutzung auf eigene Verantwortung und eigene Gefahr.
+>
+> This test case file was generated with AI and is an experiment. Use at your own responsibility and risk.
 
 | Was | Format | Quelle |
 | --- | --- | --- |
+| **Vollakte mit Eingangspost** | ZIP | [Arbeits-ZIP mit Eingangspost](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/lebensakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen.zip) · [Druckfassungen dieses Falls](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-fachakten-v1.1.0/druckakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen.zip) · [Schriftstücke zum Fall](../../docs/downloads/aktenarbeit/faelle-q-s.md#fall-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen) |
 | Gesamt-PDF (alles in einer Datei) | PDF | [`gesamt-pdf/statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen_gesamt.pdf`](gesamt-pdf/statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen_gesamt.pdf) |
-| Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/latest/download/testakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen.zip) |
-| Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/latest/download/testakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen-einzelpdfs.zip) |
+| Akten-ZIP (alle Einzeldateien) | ZIP | [testakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/grundakten-pflegerecht-v1.0.0/testakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen.zip) |
+| Einzel-PDF-ZIP (jede Unterlage als eigene PDF) | ZIP | [testakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen-einzelpdfs.zip](https://github.com/Klotzkette/claude-fuer-deutsches-recht/releases/download/akten-v445.35.3/testakte-statusfeststellung-gmbh-geschaeftsfuehrer-minderheit-erlangen-einzelpdfs.zip) |
 
-Die ZIP-URLs sind stabil und zeigen immer auf die aktuelle Version. Im Akten-ZIP ist das Gesamt-PDF mit enthalten.
+Die ZIP-Links führen zu den veröffentlichten Aktenfassungen. Die Gesamt-PDF steht für die Nachbesprechung getrennt bereit.
+
+English: Start with the `Grundakte` folder in the original-format ZIP. It contains the selected intake records. Later procedural documents are outside that folder. Choose the combined PDF for reading; it is deliberately excluded from the original-format ZIP. Choose the individual-PDF ZIP to review each document separately.
 
 <!-- END gesamt-pdf-section (autogen) -->
 
-Arbeitsakte zur Statusprüfung eines Minderheits-Gesellschafter-Geschäftsführers einer Medizintechnik-GmbH mit Vetorechten, Bürgschaften, Geschäftsführervertrag und faktischer Gründerautorität. Die Akte ist für `sozialversicherungsstatus-pruefer`, `rentenpruefer`, `fachanwalt-sozialrecht` und `gesellschaftsrecht` gedacht.
+Für die Arbeit am Fall eignen sich die Werkstätten für [Statusfeststellung](../../sozialversicherungsstatus-pruefer/README.md), [Rentenberatung](../../rentenpruefer/README.md), [Sozialrecht](../../fachanwalt-sozialrecht/README.md) und [Gesellschaftsrecht](../../gesellschaftsrecht/README.md).
 
-Enthalten sind ausformulierte Aktenstücke, Bescheide, Notarurkunden, Handelsregisterauszug, das komplette DRV-Verfahren von Antrag über Anhörung, Bescheid, Widerspruch und Widerspruchsbescheid bis zu Klage, Klageerwiderung und Vergleich, außerdem Betriebsprüfungsbericht, Beitragsberechnung, Gesellschafterprotokolle, ein Chat-Auszug zwischen den Gesellschaftern und Fristenmaterial. Die rechtliche Bewertung bleibt offen: Die Akte liefert Rohbelege wie Vertragsklauseln, Zahlungsflüsse und wörtliche Chat-Zitate, aus denen der sozialversicherungsrechtliche Status selbst abgeleitet werden muss, keine vorgefertigte Indizien-Matrix.
+## Drei Widersprüche in den Unterlagen prüfen
+
+1. Der Bescheid 17 stellt Beschäftigung fest, nennt einzelne Versicherungszweige und verlangt die Nachentrichtung von Beiträgen. Prüfen Sie den Tenor am Umfang der Statusentscheidung nach § 7a SGB IV in der seit April 2022 geltenden Fassung. Welche Fragen wären der Einzugsstelle oder der Betriebsprüfung zuzuordnen? [§ 7a SGB IV](https://www.gesetze-im-internet.de/sgb_4/__7a.html)
+2. In Klage, Erwiderung, Vergleich und Verfahrenskalender (21–24 und 33) steht „Sozialgericht Erlangen“. Prüfen Sie für beide Kläger die örtliche Zuständigkeit. Erlangen gehört zum Bezirk des Sozialgerichts Nürnberg. [§ 57 SGG](https://www.gesetze-im-internet.de/sgg/__57.html) · [Gerichtsbezirk des SG Nürnberg](https://www.lsg.bayern.de/gerichte/nuernberg/)
+3. Das Vergleichsprotokoll 24 nimmt Vogt ab dem 1. Januar 2026 von der Versicherungspflicht aus. Es verweist dazu auf einen Nachtrag vom 15. Oktober 2026 über das Jahresbudget und Vogts Vergütung. Ermitteln Sie anhand der Urkunden, des Registers und des Kalenders 33, welche Rechtsmacht Vogt im Januar hatte und ob er nach dem Nachtrag auch eine gewöhnliche Weisung hätte verhindern können. Prüfen Sie die Bindung durch den Vergleich gesondert von der gesellschaftsrechtlichen Wirksamkeit der Satzungsänderung. [§ 54 Abs. 3 GmbHG](https://www.gesetze-im-internet.de/gmbhg/__54.html)
 
 ## Aktenstücke
 
 | Datei | Inhalt |
 | --- | --- |
-| `01_mandatsnotiz_clearingstelle.docx` | Erstnotiz mit Beteiligten, Anteilsverhältnissen und Verfahrensstand |
 | `02_gesellschaftsvertrag.docx` | Vollständiger Gesellschaftsvertrag mit Beirat, Mehrheitserfordernissen, Wettbewerbsverbot, Vinkulierung, Einziehung und Abfindung |
 | `03_geschaeftsfuehrervertrag.docx` | Anstellungsvertrag mit Vergütung, Urlaub, Zustimmungsvorbehalten und Kündigungsregeln |
 | `04_beiratsprotokolle.docx` | Beiratssitzungen mit Eingriffen in Budget, Personal und Patentverwertung |
@@ -58,8 +71,8 @@ Enthalten sind ausformulierte Aktenstücke, Bescheide, Notarurkunden, Handelsreg
 | `32_gehaltsabrechnungen_auszuege.docx` | Gehaltsabrechnungen ohne Sozialversicherungsabzug über den Verfahrenszeitraum |
 | `33_verfahrenskalender.csv` | Fristen und Verfahrensstationen von Antrag bis Vergleich |
 | `emails/` | E-Mail-Wechsel zwischen Gesellschaftern und zum Abberufungsbeschluss |
-| `eml/` | E-Mail-Korrespondenz mit der DRV zu Nachbesserung und Vergleich |
+| `eml/` | E-Mail-Korrespondenz mit der DRV zu Nachbesserung und Vergleich, einschließlich der überarbeiteten Beitragsaufstellung mit Erläuterung der Bonuszahlungen 2024 |
 | `csv/` | Urlaubstage und variable Vergütung im Zeitverlauf |
 | `xlsx/` | Zahlungsflüsse aus Bürgschaft und Gesellschafterdarlehen |
-| `pdfs/` | Auszug der Bürgschaftsurkunde |
+| `pdfs/` | Vollständige Bürgschaftsurkunde der finanzierenden Bank mit Sicherungszweck, Höchstbetrag, Laufzeit und Unterschriften |
 | `jpg/` | Chat-Screenshot der Gesellschafter und Handelsregisterportal-Auszug |
